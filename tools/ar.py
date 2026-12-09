@@ -178,3 +178,28 @@ AR.update({
 })
 
 AR.update({"{0} required documents are still missing": "ما زال {0} من المستندات المطلوبة ناقصاً"})
+
+AR.update({
+	"Duty Free": "معفى من الجمارك", "Last Free Day": "آخر يوم إعفاء",
+	"Tick only if the tariff really says 0%. A code with no rate and not ticked cannot be reviewed.": "علّم فقط إذا كانت التعريفة تنص فعلاً على 0%. الكود بدون نسبة وغير معلَّم لا يمكن مراجعته.",
+	"Used only when neither the container nor its tariff gives free days. Empty = unknown: no free-days date is worked out.": "تُستخدم فقط إذا لم تحدد الحاوية ولا تعريفتها أيام إعفاء. الفراغ = غير معروف: لا يُحسب تاريخ للإعفاء.",
+	"The discharge day is not counted. Check how your shipping line counts and adjust the free days.": "يوم التفريغ لا يُحسب. تأكد من طريقة احتساب شركة الملاحة وعدّل أيام الإعفاء.",
+	"Charges stop at this date, or at the gate-out date if this is empty.": "تتوقف الغرامات عند هذا التاريخ، أو عند تاريخ الخروج من الميناء إن كان فارغاً.",
+	"A cost that is already booked in a landed cost voucher cannot be changed or deleted here": "تكلفة تم ترحيلها في سند تكاليف مضافة لا يمكن تعديلها أو حذفها هنا",
+	"A container whose demurrage is already booked cannot be changed or deleted here": "حاوية تم ترحيل أرضياتها لا يمكن تعديلها أو حذفها هنا",
+	"Container {0}: {1} days are not covered by any tariff tier and are not charged": "الحاوية {0}: {1} يوم غير مغطاة بأي شريحة في التعريفة ولا تُحتسب",
+	"A tier must start at day 1 or later": "يجب أن تبدأ الشريحة من اليوم 1 أو بعده", "A tier ends before it starts": "الشريحة تنتهي قبل أن تبدأ",
+	"A rate cannot be negative": "السعر لا يمكن أن يكون بالسالب", "Two tiers cover the same days": "شريحتان تغطيان نفس الأيام",
+	"A duty free code cannot have a rate": "الكود المعفى من الجمارك لا يمكن أن يكون له نسبة",
+	"Purchase Receipt {0} belongs to another company": "إيصال الاستلام {0} يتبع شركة أخرى",
+	"The expense account of cost type {0} must belong to {1} and be in {2}": "حساب المصروف لنوع التكلفة {0} يجب أن يتبع {1} وأن يكون بعملة {2}",
+	"Container {0} needs a discharge date, free days and a tariff before booking": "الحاوية {0} تحتاج تاريخ تفريغ وأيام إعفاء وتعريفة قبل الترحيل",
+	"Container {0}: {1} days are not covered by any tariff tier. Complete the tariff first": "الحاوية {0}: {1} يوم غير مغطاة بأي شريحة. أكمل التعريفة أولاً",
+	"Enter the duty rate from the tariff, or tick Duty Free if the tariff says 0%, before reviewing": "أدخل نسبة الجمارك من التعريفة، أو علّم «معفى من الجمارك» إن كانت 0%، قبل المراجعة",
+	"Voucher {0} is submitted: cancel it in ERPNext first": "السند {0} معتمد: ألغِه في ERPNext أولاً",
+	"No cost of this shipment is booked in {0}": "لا توجد تكلفة من هذه الشحنة مرحّلة في {0}",
+	"Costs released from voucher {0}": "تم تحرير التكاليف من السند {0}",
+	"Save the shipment first": "احفظ الشحنة أولاً",
+	"{0} linked invoices are not visible to you and are not counted": "{0} فاتورة مرتبطة غير ظاهرة لك ولا تُحتسب",
+	"Release booked costs": "تحرير التكاليف المرحّلة", "Landed Cost Voucher": "سند التكاليف المضافة",
+})

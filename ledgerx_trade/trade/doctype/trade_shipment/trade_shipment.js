@@ -1,8 +1,13 @@
 frappe.ui.form.on("Trade Shipment", {
 	refresh(frm) {
 		if (frm.is_new()) return;
-		const call = (method, args, done) =>
+		const call = (method, args, done) => {
+			if (frm.is_dirty()) {
+				frappe.msgprint(__("Save the shipment first"));
+				return;
+			}
 			frappe.call({ method: "ledgerx_trade.api." + method, type: "POST", args: Object.assign({ shipment: frm.doc.name }, args || {}), freeze: true, callback: (r) => done && done(r.message) });
+		};
 
 		frm.add_custom_button(__("Apply documents template"), () => call("apply_template", {}, (m) => {
 			frappe.show_alert({ message: __("{0} documents added to the checklist", [m.added]), indicator: "green" });
@@ -46,6 +51,14 @@ frappe.ui.form.on("Trade Shipment", {
 			}), __("Costs"));
 		}
 
+		const vouchers = [...new Set((frm.doc.costs || []).map((c) => c.booked_voucher).filter(Boolean))];
+		if (vouchers.length) {
+			frm.add_custom_button(__("Release booked costs"), () => {
+				frappe.prompt({ fieldname: "voucher", fieldtype: "Select", label: __("Landed Cost Voucher"), reqd: 1, options: vouchers },
+					(v) => call("unbook_landed_cost", { voucher: v.voucher }, () => frm.reload_doc()), __("Release booked costs"));
+			}, __("Costs"));
+		}
+
 		const waiting = (frm.doc.containers || []).filter((c) => !c.demurrage_booked && c.demurrage_amount > 0);
 		if (waiting.length) {
 			frm.add_custom_button(__("Book demurrage"), () => {
@@ -56,12 +69,13 @@ frappe.ui.form.on("Trade Shipment", {
 		}
 
 		frm.add_custom_button(__("Show profit"), () => call("shipment_profit", {}, (p) => {
-			const cur = frappe.defaults.get_default("currency");
+			const cur = p.currency;
 			const f = (v) => format_currency(v, cur);
 			let html = `<table class="table table-bordered"><tr><td>${__("Revenue")}</td><td>${f(p.revenue)}</td></tr>
 				<tr><td>${__("Goods")}</td><td>${f(p.goods)}</td></tr><tr><td>${__("Costs")}</td><td>${f(p.costs)}</td></tr>
 				<tr><td><b>${__("Profit")}</b></td><td><b>${f(p.profit)}</b></td></tr>
 				<tr><td>${__("Margin")}</td><td>${p.margin_pct === null ? "-" : p.margin_pct + "%"}</td></tr></table>`;
+			if (p.hidden_invoices) html += `<p class="text-muted">${__("{0} linked invoices are not visible to you and are not counted", [p.hidden_invoices])}</p>`;
 			if (p.no_sales_invoice) html += `<p class="text-muted">${__("The invoices linked to this shipment have no sales invoice yet")}</p>`;
 			frappe.msgprint({ title: __("Show profit"), message: html });
 		}), __("Costs"));

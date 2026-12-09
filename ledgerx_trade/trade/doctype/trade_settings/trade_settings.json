@@ -1,6 +1,6 @@
 {
  "actions": [],
- "creation": "2026-12-09 21:52:14.748128",
+ "creation": "2026-12-09 21:59:35.847101",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -102,7 +102,7 @@
    "fieldname": "default_free_days",
    "fieldtype": "Int",
    "label": "Container Free Days",
-   "default": "5"
+   "description": "Used only when neither the container nor its tariff gives free days. Empty = unknown: no free-days date is worked out."
   },
   {
    "fieldname": "seeded",
@@ -114,7 +114,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-09 21:52:14.748128",
+ "modified": "2026-12-09 21:59:35.847101",
  "modified_by": "Administrator",
  "module": "Trade",
  "name": "Trade Settings",

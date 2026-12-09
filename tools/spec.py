@@ -103,6 +103,7 @@ DOCTYPES.append(dict(
 			description="Copy from the customs tariff. LedgerX has no built-in rates."),
 		F("other_taxes_pct", "Percent", "Other Duties and Taxes %",
 			description="Any further percentage charged on the value, if you want it in the estimate."),
+		F("duty_free", "Check", "Duty Free", description="Tick only if the tariff really says 0%. A code with no rate and not ticked cannot be reviewed."),
 		F("effective_from", "Date", "Effective From"),
 		S("Review"),
 		F("review_status", "Select", "Review Status", default="Not reviewed", read_only=1, in_list_view=1, in_standard_filter=1,
@@ -131,7 +132,7 @@ DOCTYPES.append(dict(
 			description="Default only. The credit's own terms decide: write them on each letter of credit."),
 		F("default_import_template", "Link", "Import Documents Template", options="Trade Document Template"),
 		F("default_export_template", "Link", "Export Documents Template", options="Trade Document Template"),
-		F("default_free_days", "Int", "Container Free Days", default="5"),
+		F("default_free_days", "Int", "Container Free Days", description="Used only when neither the container nor its tariff gives free days. Empty = unknown: no free-days date is worked out."),
 		F("seeded", "Check", "Seeded", hidden=1, read_only=1, no_copy=1),
 	],
 ))
@@ -162,7 +163,7 @@ DOCTYPES.append(dict(
 		F("amount_company", "Currency", "Amount in Company Currency", read_only=1, in_list_view=1, options="Company:company:default_currency"),
 		F("is_estimate", "Check", "Estimate", description="Not yet invoiced. Replace with the real amount when the invoice arrives."),
 		F("reference", "Data", "Invoice / Reference"),
-		F("booked_voucher", "Link", "Landed Cost Voucher", options="Landed Cost Voucher", read_only=1, no_copy=1),
+		F("booked_voucher", "Data", "Landed Cost Voucher", read_only=1, no_copy=1),
 	],
 ))
 
@@ -200,9 +201,9 @@ DOCTYPES.append(dict(
 		F("demurrage_tariff", "Link", "Demurrage Tariff", options="Trade Demurrage Tariff"),
 		F("discharge_date", "Date", "Discharge Date", in_list_view=1),
 		F("free_days", "Int", "Free Days"),
-		F("free_days_end", "Date", "Charges Start", read_only=1, in_list_view=1),
+		F("free_days_end", "Date", "Last Free Day", read_only=1, in_list_view=1, description="The discharge day is not counted. Check how your shipping line counts and adjust the free days."),
 		F("gate_out_date", "Date", "Collected From Port", in_list_view=1),
-		F("empty_return_date", "Date", "Empty Returned"),
+		F("empty_return_date", "Date", "Empty Returned", description="Charges stop at this date, or at the gate-out date if this is empty."),
 		F("demurrage_days", "Int", "Chargeable Days", read_only=1),
 		F("demurrage_amount", "Currency", "Demurrage", read_only=1, options="currency"),
 		F("demurrage_booked", "Check", "Demurrage Booked", read_only=1, no_copy=1),
@@ -253,7 +254,7 @@ DOCTYPES.append(dict(
 ))
 
 DOCTYPES.append(dict(
-	name="Trade Letter of Credit", autoname="format:TLC-.YYYY.-.#####", title_field="lc_number", icon="fa fa-university",
+	name="Trade Letter of Credit", autoname="format:TLC-{YYYY}-{#####}", title_field="lc_number", icon="fa fa-university",
 	search_fields="lc_number,issuing_bank,supplier,customer", perms="practice",
 	fields=[
 		S("Letter of Credit"),
@@ -300,7 +301,7 @@ DOCTYPES.append(dict(
 
 # --------------------------------------------------------------------------- the shipment file
 DOCTYPES.append(dict(
-	name="Trade Shipment", autoname="format:TSH-.YYYY.-.#####", title_field="title", icon="fa fa-ship",
+	name="Trade Shipment", autoname="format:TSH-{YYYY}-{#####}", title_field="title", icon="fa fa-ship",
 	search_fields="title,bl_number,acid_number,supplier,customer", perms="practice",
 	fields=[
 		S("Shipment"),

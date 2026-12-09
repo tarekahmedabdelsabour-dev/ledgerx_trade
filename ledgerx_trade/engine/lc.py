@@ -1,7 +1,7 @@
 """Letter of credit rules (pure). Dates and percentages come from the credit's own terms; nothing is assumed."""
 from datetime import timedelta
 
-CLOSED = ("Paid", "Cancelled", "Expired")
+CLOSED = ("Paid", "Cancelled", "Expired", "Documents Presented", "Accepted")  # no date alerts once documents are with the bank
 
 
 def balance(amount, tolerance_pct, utilised):

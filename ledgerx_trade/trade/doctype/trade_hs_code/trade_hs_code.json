@@ -1,6 +1,6 @@
 {
  "actions": [],
- "creation": "2026-12-09 21:52:14.748128",
+ "creation": "2026-12-09 21:59:35.847101",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -9,6 +9,7 @@
   "section_break_1",
   "customs_duty_pct",
   "other_taxes_pct",
+  "duty_free",
   "effective_from",
   "section_break_2",
   "review_status",
@@ -50,6 +51,12 @@
    "description": "Any further percentage charged on the value, if you want it in the estimate."
   },
   {
+   "fieldname": "duty_free",
+   "fieldtype": "Check",
+   "label": "Duty Free",
+   "description": "Tick only if the tariff really says 0%. A code with no rate and not ticked cannot be reviewed."
+  },
+  {
    "fieldname": "effective_from",
    "fieldtype": "Date",
    "label": "Effective From"
@@ -89,7 +96,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-09 21:52:14.748128",
+ "modified": "2026-12-09 21:59:35.847101",
  "modified_by": "Administrator",
  "module": "Trade",
  "name": "Trade HS Code",

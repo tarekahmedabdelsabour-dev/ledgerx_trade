@@ -4,9 +4,9 @@ from frappe.model.document import Document
 from frappe.utils import get_datetime, getdate, today
 
 from ledgerx_trade.engine.aci import aci_deadline
-from ledgerx_trade.engine.demurrage import demurrage, free_days_end
+from ledgerx_trade.engine.demurrage import free_days_end
 from ledgerx_trade.engine.documents import missing_required
-from ledgerx_trade.utils.shipment import LINKABLE, cost_rows, item_rows
+from ledgerx_trade.utils.shipment import LINKABLE, booked_row_problems, container_charge, cost_rows, item_rows, resolve_free_days
 
 
 class TradeShipment(Document):
@@ -23,22 +23,26 @@ class TradeShipment(Document):
 		self._containers()
 
 	def _protect_booked_costs(self):
+		"""Booked rows are frozen on the server: a read-only flag is not enforced for API writes."""
 		before = self.get_doc_before_save()
 		if not before:
+			for r in self.costs:
+				r.booked_voucher = None
+			for c in self.containers:
+				c.demurrage_booked = 0
 			return
-		old = {r.name: r for r in before.costs}
-		for r in self.costs:
-			o = old.get(r.name)
-			if o and o.booked_voucher and (o.amount != r.amount or o.currency != r.currency or o.cost_type != r.cost_type):
-				frappe.throw(_("Cost row {0} is already booked in {1} and cannot be changed").format(r.idx, o.booked_voucher))
-		kept = {r.name for r in self.costs}
-		for n, o in old.items():
-			if o.booked_voucher and n not in kept:
-				frappe.throw(_("Cost row {0} is already booked in {1} and cannot be deleted").format(o.idx, o.booked_voucher))
+		keys = ("name", "cost_type", "amount", "currency", "exchange_rate", "is_estimate", "booked_voucher")
+		problems = booked_row_problems([{k: r.get(k) for k in keys} for r in before.costs], [{k: r.get(k) for k in keys} for r in self.costs])
+		if problems:
+			frappe.throw(_("A cost that is already booked in a landed cost voucher cannot be changed or deleted here"))
+		as_cost = lambda c: {"name": c.name, "booked_voucher": "x" if c.demurrage_booked else "", "amount": c.demurrage_amount, "cost_type": c.container_no}  # noqa: E731
+		if booked_row_problems([as_cost(c) for c in before.containers], [as_cost(c) for c in self.containers]):
+			frappe.throw(_("A container whose demurrage is already booked cannot be changed or deleted here"))
 
 	def _costs(self):
+		categories = {t.name: t.category for t in frappe.get_all("Trade Cost Type", fields=["name", "category"])}
 		try:
-			res, total = cost_rows([r.as_dict() for r in self.costs], self.company_currency, self.currency, self.exchange_rate)
+			res, total = cost_rows([r.as_dict() for r in self.costs], self.company_currency, self.currency, self.exchange_rate, categories)
 		except ValueError as e:
 			frappe.throw(_("Enter the exchange rate: {0}").format(str(e)))
 		for r, v in zip(self.costs, res):
@@ -85,20 +89,21 @@ class TradeShipment(Document):
 		self.aci_deadline = aci_deadline(get_datetime(self.etd), hours) if hours else None
 
 	def _containers(self):
-		settings_free = frappe.db.get_single_value("Trade Settings", "default_free_days") or 0
+		settings_free = frappe.db.get_single_value("Trade Settings", "default_free_days")
 		for c in self.containers:
 			if c.demurrage_booked:
 				continue
 			tariff = frappe.get_cached_doc("Trade Demurrage Tariff", c.demurrage_tariff) if c.demurrage_tariff else None
 			if tariff and tariff.currency != self.currency:
 				frappe.throw(_("Container {0}: the tariff is in {1} but the shipment is in {2}").format(c.container_no, tariff.currency, self.currency))
-			free = c.free_days if c.free_days not in (None, "") else (tariff.default_free_days if tariff and tariff.default_free_days else settings_free)
-			c.free_days = free
-			if not c.discharge_date:
-				c.free_days_end = None
-				c.demurrage_days, c.demurrage_amount = 0, 0
-				continue
+			free = resolve_free_days(c.free_days, tariff.default_free_days if tariff else None, settings_free)
+			c.free_days = free or 0
+			c.free_days_end, c.demurrage_days, c.demurrage_amount = None, 0, 0
+			if not c.discharge_date or free is None:
+				continue  # free days unknown: nothing is worked out or reminded
 			c.free_days_end = free_days_end(getdate(c.discharge_date), free)
 			end = getdate(c.empty_return_date or c.gate_out_date or today())
-			res = demurrage(getdate(c.discharge_date), end, free, [t.as_dict() for t in tariff.tiers] if tariff else [])
+			res = container_charge(getdate(c.discharge_date), end, free, [t.as_dict() for t in tariff.tiers] if tariff else [], c.size)
 			c.demurrage_days, c.demurrage_amount = res["days"], res["amount"]
+			if res["uncovered"]:
+				frappe.msgprint(_("Container {0}: {1} days are not covered by any tariff tier and are not charged").format(c.container_no, res["uncovered"]), indicator="orange")

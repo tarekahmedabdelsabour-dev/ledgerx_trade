@@ -1,10 +1,12 @@
 import frappe
 from frappe import _
 
+from ledgerx_trade.utils.shipment import FINISHED
+
 
 def execute(filters=None):
 	filters = frappe._dict(filters or {})
-	f = {"status": ["not in", ["Delivered", "Closed", "Cancelled"]], "missing_documents": [">", 0]}
+	f = {"status": ["not in", list(FINISHED)], "missing_documents": [">", 0]}
 	for k in ("company", "direction", "responsible"):
 		if filters.get(k):
 			f[k] = filters[k]

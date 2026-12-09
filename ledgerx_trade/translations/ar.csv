@@ -6,9 +6,15 @@
 40HC,40HC
 40RF,40RF
 40ft,40 قدم
+A container whose demurrage is already booked cannot be changed or deleted here,حاوية تم ترحيل أرضياتها لا يمكن تعديلها أو حذفها هنا
+A cost that is already booked in a landed cost voucher cannot be changed or deleted here,تكلفة تم ترحيلها في سند تكاليف مضافة لا يمكن تعديلها أو حذفها هنا
+A duty free code cannot have a rate,الكود المعفى من الجمارك لا يمكن أن يكون له نسبة
 A landed cost voucher is for imports only,سند التكاليف المضافة للاستيراد فقط
+A rate cannot be negative,السعر لا يمكن أن يكون بالسالب
 A rate must be between 0 and 100,النسبة يجب أن تكون بين 0 و100
 A record of changes. Update the amount and dates above to match.,سجل للتعديلات. حدّث المبلغ والتواريخ أعلاه لتطابقه.
+A tier ends before it starts,الشريحة تنتهي قبل أن تبدأ
+A tier must start at day 1 or later,يجب أن تبدأ الشريحة من اليوم 1 أو بعده
 ACI Status,حالة التسجيل المسبق (ACI)
 ACI Submitted On,تاريخ تقديم التسجيل المسبق
 ACID Confirmation,تأكيد تسجيل ACID
@@ -50,6 +56,7 @@ Category,الفئة
 Certificate of Origin,شهادة المنشأ
 Chargeable Days,أيام محتسبة
 Charges Start,بداية الاحتساب
+"Charges stop at this date, or at the gate-out date if this is empty.",تتوقف الغرامات عند هذا التاريخ، أو عند تاريخ الخروج من الميناء إن كان فارغاً.
 "Choose a template, or set a default one in Trade Settings",اختر قالباً، أو حدد قالباً افتراضياً في إعدادات التجارة
 Choose the document type,اختر نوع المستند
 Choose the document type for these files,اختر نوع المستند لهذه الملفات
@@ -63,9 +70,12 @@ Container Free Days,أيام الإعفاء للحاويات
 Container No.,رقم الحاوية
 Container Size,حجم الحاوية
 Container not found on this shipment,الحاوية غير موجودة في هذه الشحنة
+"Container {0} needs a discharge date, free days and a tariff before booking",الحاوية {0} تحتاج تاريخ تفريغ وأيام إعفاء وتعريفة قبل الترحيل
 Container {0}: the free days end on {1},الحاوية {0}: تنتهي أيام الإعفاء يوم {1}
 Container {0}: the free days have ended and charges are running,الحاوية {0}: انتهت أيام الإعفاء والغرامات تُحتسب
 Container {0}: the tariff is in {1} but the shipment is in {2},الحاوية {0}: التعريفة بعملة {1} والشحنة بعملة {2}
+Container {0}: {1} days are not covered by any tariff tier and are not charged,الحاوية {0}: {1} يوم غير مغطاة بأي شريحة في التعريفة ولا تُحتسب
+Container {0}: {1} days are not covered by any tariff tier. Complete the tariff first,الحاوية {0}: {1} يوم غير مغطاة بأي شريحة. أكمل التعريفة أولاً
 Containers,الحاويات
 Copies,عدد النسخ
 Copy from the customs tariff. LedgerX has no built-in rates.,انسخها من التعريفة الجمركية. LedgerX ليس به نسب جاهزة.
@@ -74,6 +84,7 @@ Cost Name,اسم التكلفة
 Cost row {0} is already booked in {1} and cannot be changed,بند التكلفة {0} تم ترحيله في {1} ولا يمكن تعديله
 Cost row {0} is already booked in {1} and cannot be deleted,بند التكلفة {0} تم ترحيله في {1} ولا يمكن حذفه
 Costs,التكاليف
+Costs released from voucher {0},تم تحرير التكاليف من السند {0}
 Country of Origin,بلد المنشأ
 Create a cost type with the category Customs Duty first,أنشئ نوع تكلفة بفئة الرسوم الجمركية أولاً
 Create a cost type with the category Demurrage first,أنشئ نوع تكلفة بفئة الأرضيات أولاً
@@ -123,11 +134,13 @@ Documents,المستندات
 Documents Presented,المستندات المقدّمة
 Documents the Bank Requires,المستندات التي يطلبها البنك
 Draft,مسودة
+Duty Free,معفى من الجمارك
 Effective From,ساري من
 Egyptian Procedures,الإجراءات المصرية
 Empty Returned,تم رد الحاوية فارغة
 Enter the credit amount,أدخل مبلغ الاعتماد
 Enter the customs duty rate before reviewing,أدخل نسبة الجمارك قبل المراجعة
+"Enter the duty rate from the tariff, or tick Duty Free if the tariff says 0%, before reviewing",أدخل نسبة الجمارك من التعريفة، أو علّم «معفى من الجمارك» إن كانت 0%، قبل المراجعة
 Enter the exchange rate to estimate the duty,أدخل سعر الصرف لتقدير الجمارك
 Enter the exchange rate: {0},أدخل سعر الصرف: {0}
 Enter the gate-out or empty return date before booking,أدخل تاريخ الخروج من الميناء أو رد الحاوية فارغة قبل الترحيل
@@ -177,6 +190,7 @@ L/C Number,رقم الاعتماد
 Land,بري
 Landed Cost Voucher,سند التكاليف المضافة
 Landed cost voucher {0} created as a draft,تم إنشاء سند التكاليف المضافة {0} كمسودة
+Last Free Day,آخر يوم إعفاء
 Latest Shipment Date,آخر ميعاد للشحن
 Letter of Credit,اعتماد مستندي
 Letter of credit {0} expires soon,الاعتماد {0} ينتهي قريباً
@@ -199,6 +213,7 @@ New Amount,المبلغ الجديد
 New Expiry,انتهاء جديد
 New Latest Shipment,آخر شحن جديد
 New shipment,شحنة جديدة
+No cost of this shipment is booked in {0},لا توجد تكلفة من هذه الشحنة مرحّلة في {0}
 No files were sent,لم يتم إرسال أي ملفات
 No sales invoice linked,لا توجد فاتورة مبيعات مرتبطة
 Not applicable,لا ينطبق
@@ -225,6 +240,7 @@ Presented,تم التقديم
 Profit,الربح
 Proof of Payment,إثبات الدفع
 Purchase Order / Sales Contract,أمر شراء / عقد بيع
+Purchase Receipt {0} belongs to another company,إيصال الاستلام {0} يتبع شركة أخرى
 Purchase and Sales Documents,مستندات الشراء والبيع
 Quantity,الكمية
 Rate Not Reviewed,النسبة لم تُراجع
@@ -234,6 +250,7 @@ Received,مستلم
 Receives the reminders. Empty = the creator.,يستلم التذكيرات. الفراغ = منشئ السجل.
 Registration (ACI),التسجيل المسبق (ACI)
 Rejected,مرفوض
+Release booked costs,تحرير التكاليف المرحّلة
 Released,تم الإفراج
 Reminders,التذكيرات
 Required,مطلوب
@@ -248,6 +265,7 @@ Reviewed On,تاريخ المراجعة
 Row {0}: you do not have access to {1} {2},الصف {0}: ليس لديك صلاحية على {1} {2}
 Row {0}: {1} cannot be linked to a shipment,الصف {0}: لا يمكن ربط {1} بالشحنة
 Row {0}: {1} {2} is listed twice,الصف {0}: {1} {2} مكرر
+Save the shipment first,احفظ الشحنة أولاً
 Sea,بحري
 Seal No.,رقم الختم
 Seeded,تم التجهيز المبدئي
@@ -279,7 +297,9 @@ Tariff Name,اسم التعريفة
 Template Name,اسم القالب
 Terms and Dates,الشروط والتواريخ
 The account the Landed Cost Voucher credits. Required to book this cost.,الحساب الذي يُقيَّد دائناً في سند التكاليف المضافة. مطلوب لترحيل هذه التكلفة.
+The discharge day is not counted. Check how your shipping line counts and adjust the free days.,يوم التفريغ لا يُحسب. تأكد من طريقة احتساب شركة الملاحة وعدّل أيام الإعفاء.
 The documents every shipment of this kind should have. Adjust them to what your customs broker and bank ask for.,المستندات التي يجب أن تكون في كل شحنة من هذا النوع. عدّلها حسب ما يطلبه المخلّص والبنك.
+The expense account of cost type {0} must belong to {1} and be in {2},حساب المصروف لنوع التكلفة {0} يجب أن يتبع {1} وأن يكون بعملة {2}
 The expiry date is before the issue date,تاريخ الانتهاء قبل تاريخ الإصدار
 The file {0} cannot be added to a shipment,لا يمكن إضافة الملف {0} إلى الشحنة
 The invoices linked to this shipment have no sales invoice yet,لا توجد فاتورة مبيعات مرتبطة بهذه الشحنة بعد
@@ -289,6 +309,7 @@ There are no costs left to book,لا توجد تكاليف متبقية للتر
 There is no demurrage to book for container {0},لا توجد أرضيات لترحيلها للحاوية {0}
 This rate is already reviewed,هذه النسبة تمت مراجعتها بالفعل
 This template is for {0} shipments,هذا القالب لشحنات {0}
+Tick only if the tariff really says 0%. A code with no rate and not ticked cannot be reviewed.,علّم فقط إذا كانت التعريفة تنص فعلاً على 0%. الكود بدون نسبة وغير معلَّم لا يمكن مراجعته.
 Title,العنوان
 To,إلى
 To Day,إلى يوم
@@ -318,6 +339,7 @@ Trade Shipment Item,صنف شحنة
 Trade Shipment Link,ارتباط شحنة
 Transport,النقل
 Transport Mode,وسيلة النقل
+Two tiers cover the same days,شريحتان تغطيان نفس الأيام
 Type,النوع
 UCR Number,رقم UCR
 UCR Status,حالة UCR
@@ -325,10 +347,12 @@ Unit,الوحدة
 Upload documents,رفع مستندات
 Usance,آجل (Usance)
 Usance Days,أيام الأجل
+Used only when neither the container nor its tariff gives free days. Empty = unknown: no free-days date is worked out.,تُستخدم فقط إذا لم تحدد الحاوية ولا تعريفتها أيام إعفاء. الفراغ = غير معروف: لا يُحسب تاريخ للإعفاء.
 Utilised,المستخدم
 Value,القيمة
 Verified,تم التحقق
 Vessel / Flight,السفينة / الرحلة
+Voucher {0} is submitted: cancel it in ERPNext first,السند {0} معتمد: ألغِه في ERPNext أولاً
 Voyage No.,رقم الرحلة
 Warn About Containers This Many Days Before Free Days End,نبّه للحاويات قبل انتهاء أيام الإعفاء بهذا العدد من الأيام
 Warn About Letters of Credit This Many Days Before a Date,نبّه للاعتمادات قبل أي ميعاد بهذا العدد من الأيام
@@ -344,4 +368,5 @@ You do not have permission for this action,ليس لديك صلاحية لهذا
 {0} documents added,تمت إضافة {0} مستند
 {0} documents added to the checklist,تمت إضافة {0} مستند للقائمة
 {0} items have no reviewed duty rate: their duty is not in the estimate,{0} أصناف ليس لها نسبة جمارك مُراجَعة: جماركها غير مشمولة في التقدير
+{0} linked invoices are not visible to you and are not counted,{0} فاتورة مرتبطة غير ظاهرة لك ولا تُحتسب
 {0} required documents are still missing,ما زال {0} من المستندات المطلوبة ناقصاً

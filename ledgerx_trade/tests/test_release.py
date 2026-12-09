@@ -53,7 +53,7 @@ def test_every_message_in_code_has_arabic():
 
 
 def test_every_write_endpoint_is_post():
-	for name in ("apply_template", "add_shipment_documents", "add_duty_estimate", "book_landed_cost", "book_demurrage", "mark_hs_reviewed"):
+	for name in ("apply_template", "add_shipment_documents", "add_duty_estimate", "book_landed_cost", "book_demurrage", "mark_hs_reviewed", "unbook_landed_cost"):
 		assert "POST" in ast.unparse(_fn(name).decorator_list[0]), name
 
 
@@ -86,3 +86,13 @@ def test_daily_task_isolates_each_reminder():
 
 def test_version_bumped():
 	assert 'version__ = "0.1.0"' in _src("__init__.py")
+
+
+def test_unbooking_needs_a_role_and_refuses_a_submitted_voucher():
+	body = ast.unparse(_fn("unbook_landed_cost"))
+	assert "_need_role" in body and "_lock(" in body and "docstatus" in body
+
+
+def test_booking_refuses_to_guess_a_wrong_company_or_currency():
+	body = ast.unparse(_fn("book_landed_cost"))
+	assert "account_currency" in body and "company" in body

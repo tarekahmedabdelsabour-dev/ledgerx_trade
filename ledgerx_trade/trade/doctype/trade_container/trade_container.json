@@ -1,6 +1,6 @@
 {
  "actions": [],
- "creation": "2026-12-09 21:52:14.748128",
+ "creation": "2026-12-09 21:59:35.847101",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -64,9 +64,10 @@
   {
    "fieldname": "free_days_end",
    "fieldtype": "Date",
-   "label": "Charges Start",
+   "label": "Last Free Day",
    "read_only": 1,
-   "in_list_view": 1
+   "in_list_view": 1,
+   "description": "The discharge day is not counted. Check how your shipping line counts and adjust the free days."
   },
   {
    "fieldname": "gate_out_date",
@@ -77,7 +78,8 @@
   {
    "fieldname": "empty_return_date",
    "fieldtype": "Date",
-   "label": "Empty Returned"
+   "label": "Empty Returned",
+   "description": "Charges stop at this date, or at the gate-out date if this is empty."
   },
   {
    "fieldname": "demurrage_days",
@@ -101,7 +103,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-09 21:52:14.748128",
+ "modified": "2026-12-09 21:59:35.847101",
  "modified_by": "Administrator",
  "module": "Trade",
  "name": "Trade Container",

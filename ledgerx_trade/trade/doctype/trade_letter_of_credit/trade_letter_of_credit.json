@@ -1,6 +1,6 @@
 {
  "actions": [],
- "creation": "2026-12-09 21:52:14.748128",
+ "creation": "2026-12-09 21:59:35.847101",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -262,7 +262,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-09 21:52:14.748128",
+ "modified": "2026-12-09 21:59:35.847101",
  "modified_by": "Administrator",
  "module": "Trade",
  "name": "Trade Letter of Credit",
@@ -323,7 +323,7 @@
  "sort_field": "creation",
  "sort_order": "DESC",
  "states": [],
- "autoname": "format:TLC-.YYYY.-.#####",
+ "autoname": "format:TLC-{YYYY}-{#####}",
  "title_field": "lc_number",
  "search_fields": "lc_number,issuing_bank,supplier,customer",
  "icon": "fa fa-university",

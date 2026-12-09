@@ -29,7 +29,7 @@ def execute(filters=None):
 	data = []
 	for r in rows:
 		s = meta[r["name"]]
-		data.append({"shipment": s.name, "title": s.title, "direction": s.direction, "status": s.status, "revenue": r["revenue"], "goods": r["goods"],
+		data.append({"currency": frappe.get_cached_value("Company", s.company, "default_currency"), "shipment": s.name, "title": s.title, "direction": s.direction, "status": s.status, "revenue": r["revenue"], "goods": r["goods"],
 		             "costs": r["costs"], "profit": r["profit"], "margin_pct": r["margin_pct"],
 		             "note": _("No sales invoice linked") if r["no_sales_invoice"] else ""})
 	columns = [
@@ -37,11 +37,12 @@ def execute(filters=None):
 		{"label": _("Title"), "fieldname": "title", "fieldtype": "Data", "width": 160},
 		{"label": _("Direction"), "fieldname": "direction", "fieldtype": "Data", "width": 80},
 		{"label": _("Status"), "fieldname": "status", "fieldtype": "Data", "width": 110},
-		{"label": _("Revenue"), "fieldname": "revenue", "fieldtype": "Currency", "width": 120},
-		{"label": _("Goods"), "fieldname": "goods", "fieldtype": "Currency", "width": 120},
-		{"label": _("Costs"), "fieldname": "costs", "fieldtype": "Currency", "width": 120},
-		{"label": _("Profit"), "fieldname": "profit", "fieldtype": "Currency", "width": 120},
+		{"label": _("Revenue"), "fieldname": "revenue", "fieldtype": "Currency", "options": "currency", "width": 120},
+		{"label": _("Goods"), "fieldname": "goods", "fieldtype": "Currency", "options": "currency", "width": 120},
+		{"label": _("Costs"), "fieldname": "costs", "fieldtype": "Currency", "options": "currency", "width": 120},
+		{"label": _("Profit"), "fieldname": "profit", "fieldtype": "Currency", "options": "currency", "width": 120},
 		{"label": _("Margin %"), "fieldname": "margin_pct", "fieldtype": "Percent", "width": 90},
+		{"label": _("Currency"), "fieldname": "currency", "fieldtype": "Link", "options": "Currency", "width": 80},
 		{"label": _("Note"), "fieldname": "note", "fieldtype": "Data", "width": 180},
 	]
 	return columns, data
