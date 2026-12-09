@@ -1,0 +1,474 @@
+{
+ "actions": [],
+ "creation": "2026-12-09 21:52:14.748128",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "title",
+  "direction",
+  "status",
+  "responsible",
+  "column_break_1",
+  "company",
+  "supplier",
+  "customer",
+  "currency",
+  "exchange_rate",
+  "section_break_2",
+  "transport_mode",
+  "incoterm",
+  "letter_of_credit",
+  "shipping_line",
+  "column_break_2",
+  "bl_number",
+  "vessel_name",
+  "voyage_no",
+  "port_of_loading",
+  "port_of_discharge",
+  "section_break_3",
+  "etd",
+  "eta",
+  "column_break_3",
+  "arrival_date",
+  "customs_release_date",
+  "delivered_on",
+  "section_break_4",
+  "acid_number",
+  "aci_status",
+  "aci_submitted_on",
+  "aci_deadline",
+  "column_break_4",
+  "nafeza_declaration_no",
+  "customs_declaration_no",
+  "customs_status",
+  "ucr_number",
+  "ucr_status",
+  "section_break_5",
+  "documents",
+  "missing_documents",
+  "section_break_6",
+  "items",
+  "duty_estimate_total",
+  "section_break_7",
+  "costs",
+  "total_costs",
+  "section_break_8",
+  "links",
+  "section_break_9",
+  "containers",
+  "section_break_10",
+  "events",
+  "section_break_11",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Shipment"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "direction",
+   "fieldtype": "Select",
+   "label": "Direction",
+   "reqd": 1,
+   "set_only_once": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "options": "Import\nExport"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "default": "Draft",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "options": "Draft\nBooked\nIn Transit\nArrived\nCustoms Clearance\nCleared\nDelivered\nClosed\nCancelled"
+  },
+  {
+   "fieldname": "responsible",
+   "fieldtype": "Link",
+   "label": "Responsible",
+   "options": "User",
+   "description": "Receives the reminders. Empty = the creator."
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "options": "Supplier",
+   "depends_on": "eval:doc.direction=='Import'",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "depends_on": "eval:doc.direction=='Export'",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Shipment Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "exchange_rate",
+   "fieldtype": "Float",
+   "label": "Exchange Rate",
+   "precision": "9",
+   "description": "Shipment currency to the company currency. Used for the duty estimate."
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Transport"
+  },
+  {
+   "fieldname": "transport_mode",
+   "fieldtype": "Select",
+   "label": "Transport Mode",
+   "default": "Sea",
+   "options": "Sea\nAir\nLand"
+  },
+  {
+   "fieldname": "incoterm",
+   "fieldtype": "Link",
+   "label": "Incoterm",
+   "options": "Incoterm"
+  },
+  {
+   "fieldname": "letter_of_credit",
+   "fieldtype": "Link",
+   "label": "Letter of Credit",
+   "options": "Trade Letter of Credit"
+  },
+  {
+   "fieldname": "shipping_line",
+   "fieldtype": "Data",
+   "label": "Shipping Line / Carrier"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bl_number",
+   "fieldtype": "Data",
+   "label": "Bill of Lading / Air Waybill No.",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "vessel_name",
+   "fieldtype": "Data",
+   "label": "Vessel / Flight"
+  },
+  {
+   "fieldname": "voyage_no",
+   "fieldtype": "Data",
+   "label": "Voyage No."
+  },
+  {
+   "fieldname": "port_of_loading",
+   "fieldtype": "Data",
+   "label": "Port of Loading"
+  },
+  {
+   "fieldname": "port_of_discharge",
+   "fieldtype": "Data",
+   "label": "Port of Discharge"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Dates"
+  },
+  {
+   "fieldname": "etd",
+   "fieldtype": "Datetime",
+   "label": "Departure (ETD)",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "eta",
+   "fieldtype": "Datetime",
+   "label": "Arrival (ETA)",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "arrival_date",
+   "fieldtype": "Date",
+   "label": "Actual Arrival"
+  },
+  {
+   "fieldname": "customs_release_date",
+   "fieldtype": "Date",
+   "label": "Customs Release Date"
+  },
+  {
+   "fieldname": "delivered_on",
+   "fieldtype": "Date",
+   "label": "Delivered On"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Egyptian Procedures",
+   "description": "Entered by hand. LedgerX does not connect to Nafeza, ACI or UCR."
+  },
+  {
+   "fieldname": "acid_number",
+   "fieldtype": "Data",
+   "label": "ACID Number",
+   "description": "Advance Cargo Information Declaration number."
+  },
+  {
+   "fieldname": "aci_status",
+   "fieldtype": "Select",
+   "label": "ACI Status",
+   "default": "Not started",
+   "in_standard_filter": 1,
+   "options": "Not required\nNot started\nSubmitted\nAccepted\nRejected"
+  },
+  {
+   "fieldname": "aci_submitted_on",
+   "fieldtype": "Datetime",
+   "label": "ACI Submitted On"
+  },
+  {
+   "fieldname": "aci_deadline",
+   "fieldtype": "Datetime",
+   "label": "Start ACI By",
+   "read_only": 1,
+   "description": "Departure minus the hours set in Trade Settings. Confirm the current rule with your customs broker."
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "nafeza_declaration_no",
+   "fieldtype": "Data",
+   "label": "Nafeza Declaration No."
+  },
+  {
+   "fieldname": "customs_declaration_no",
+   "fieldtype": "Data",
+   "label": "Customs Declaration No."
+  },
+  {
+   "fieldname": "customs_status",
+   "fieldtype": "Select",
+   "label": "Customs Clearance",
+   "default": "Not started",
+   "options": "Not started\nIn progress\nHeld\nReleased"
+  },
+  {
+   "fieldname": "ucr_number",
+   "fieldtype": "Data",
+   "label": "UCR Number",
+   "depends_on": "eval:doc.direction=='Export'"
+  },
+  {
+   "fieldname": "ucr_status",
+   "fieldtype": "Select",
+   "label": "UCR Status",
+   "default": "Not required",
+   "depends_on": "eval:doc.direction=='Export'",
+   "options": "Not required\nNot started\nSubmitted\nAccepted\nRejected"
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Documents"
+  },
+  {
+   "fieldname": "documents",
+   "fieldtype": "Table",
+   "label": "Documents",
+   "options": "Trade Shipment Document"
+  },
+  {
+   "fieldname": "missing_documents",
+   "fieldtype": "Int",
+   "label": "Missing Required Documents",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Goods"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Goods",
+   "options": "Trade Shipment Item"
+  },
+  {
+   "fieldname": "duty_estimate_total",
+   "fieldtype": "Currency",
+   "label": "Estimated Duty and Taxes",
+   "read_only": 1,
+   "options": "Company:company:default_currency"
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "Costs"
+  },
+  {
+   "fieldname": "costs",
+   "fieldtype": "Table",
+   "label": "Costs",
+   "options": "Trade Shipment Cost"
+  },
+  {
+   "fieldname": "total_costs",
+   "fieldtype": "Currency",
+   "label": "Total Costs",
+   "read_only": 1,
+   "options": "Company:company:default_currency"
+  },
+  {
+   "fieldname": "section_break_8",
+   "fieldtype": "Section Break",
+   "label": "Linked Documents"
+  },
+  {
+   "fieldname": "links",
+   "fieldtype": "Table",
+   "label": "Purchase and Sales Documents",
+   "options": "Trade Shipment Link",
+   "description": "Link the purchase order, receipt and invoice, and the sales order and invoice of this shipment. Profit is worked out from the invoices."
+  },
+  {
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break",
+   "label": "Containers"
+  },
+  {
+   "fieldname": "containers",
+   "fieldtype": "Table",
+   "label": "Containers",
+   "options": "Trade Container"
+  },
+  {
+   "fieldname": "section_break_10",
+   "fieldtype": "Section Break",
+   "label": "Tracking"
+  },
+  {
+   "fieldname": "events",
+   "fieldtype": "Table",
+   "label": "Events",
+   "options": "Trade Shipment Event"
+  },
+  {
+   "fieldname": "section_break_11",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-09 21:52:14.748128",
+ "modified_by": "Administrator",
+ "module": "Trade",
+ "name": "Trade Shipment",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Admin",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Staff",
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Accountant",
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:TSH-.YYYY.-.#####",
+ "title_field": "title",
+ "search_fields": "title,bl_number,acid_number,supplier,customer",
+ "icon": "fa fa-ship",
+ "track_changes": 1,
+ "allow_import": 1,
+ "show_title_field_in_link": 1
+}

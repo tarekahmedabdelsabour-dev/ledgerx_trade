@@ -1,0 +1,333 @@
+{
+ "actions": [],
+ "creation": "2026-12-09 21:52:14.748128",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "lc_type",
+  "lc_number",
+  "status",
+  "column_break_1",
+  "company",
+  "supplier",
+  "customer",
+  "section_break_2",
+  "issuing_bank",
+  "advising_bank",
+  "section_break_3",
+  "currency",
+  "amount",
+  "tolerance_pct",
+  "column_break_2",
+  "margin_pct",
+  "margin_amount",
+  "utilised",
+  "available",
+  "section_break_4",
+  "payment_terms",
+  "usance_days",
+  "presentation_days",
+  "column_break_3",
+  "issue_date",
+  "latest_shipment_date",
+  "expiry_date",
+  "section_break_5",
+  "shipments",
+  "section_break_6",
+  "documents",
+  "section_break_7",
+  "amendments",
+  "section_break_8",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Letter of Credit"
+  },
+  {
+   "fieldname": "lc_type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "reqd": 1,
+   "set_only_once": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "options": "Import (we are the applicant)\nExport (we are the beneficiary)"
+  },
+  {
+   "fieldname": "lc_number",
+   "fieldtype": "Data",
+   "label": "L/C Number",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "default": "Draft",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "options": "Draft\nIssued\nAmended\nDocuments Presented\nAccepted\nPaid\nExpired\nCancelled"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "options": "Supplier",
+   "depends_on": "eval:doc.lc_type && doc.lc_type.startsWith('Import')"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "depends_on": "eval:doc.lc_type && doc.lc_type.startsWith('Export')"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Bank"
+  },
+  {
+   "fieldname": "issuing_bank",
+   "fieldtype": "Data",
+   "label": "Issuing Bank"
+  },
+  {
+   "fieldname": "advising_bank",
+   "fieldtype": "Data",
+   "label": "Advising / Confirming Bank"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Amount"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Amount",
+   "reqd": 1,
+   "options": "currency",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "tolerance_pct",
+   "fieldtype": "Percent",
+   "label": "Tolerance %",
+   "description": "As written in the credit."
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "margin_pct",
+   "fieldtype": "Percent",
+   "label": "Margin %",
+   "description": "Cash the bank holds against the credit (imports)."
+  },
+  {
+   "fieldname": "margin_amount",
+   "fieldtype": "Currency",
+   "label": "Margin Amount",
+   "read_only": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "utilised",
+   "fieldtype": "Currency",
+   "label": "Utilised",
+   "read_only": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "available",
+   "fieldtype": "Currency",
+   "label": "Available",
+   "read_only": 1,
+   "options": "currency",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Terms and Dates"
+  },
+  {
+   "fieldname": "payment_terms",
+   "fieldtype": "Select",
+   "label": "Payment Terms",
+   "default": "At sight",
+   "options": "At sight\nUsance\nDeferred"
+  },
+  {
+   "fieldname": "usance_days",
+   "fieldtype": "Int",
+   "label": "Usance Days",
+   "depends_on": "eval:doc.payment_terms != 'At sight'"
+  },
+  {
+   "fieldname": "presentation_days",
+   "fieldtype": "Int",
+   "label": "Days to Present Documents",
+   "description": "From the credit's terms. Empty = the default in Trade Settings."
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "issue_date",
+   "fieldtype": "Date",
+   "label": "Issue Date"
+  },
+  {
+   "fieldname": "latest_shipment_date",
+   "fieldtype": "Date",
+   "label": "Latest Shipment Date",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "expiry_date",
+   "fieldtype": "Date",
+   "label": "Expiry Date",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Shipments"
+  },
+  {
+   "fieldname": "shipments",
+   "fieldtype": "Table",
+   "label": "Shipments Under This Credit",
+   "options": "Trade LC Shipment"
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Required Documents"
+  },
+  {
+   "fieldname": "documents",
+   "fieldtype": "Table",
+   "label": "Documents the Bank Requires",
+   "options": "Trade LC Document"
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "Amendments"
+  },
+  {
+   "fieldname": "amendments",
+   "fieldtype": "Table",
+   "label": "Amendments",
+   "options": "Trade LC Amendment",
+   "description": "A record of changes. Update the amount and dates above to match."
+  },
+  {
+   "fieldname": "section_break_8",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-09 21:52:14.748128",
+ "modified_by": "Administrator",
+ "module": "Trade",
+ "name": "Trade Letter of Credit",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Admin",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Staff",
+   "write": 1
+  },
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Trade Accountant",
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:TLC-.YYYY.-.#####",
+ "title_field": "lc_number",
+ "search_fields": "lc_number,issuing_bank,supplier,customer",
+ "icon": "fa fa-university",
+ "track_changes": 1,
+ "allow_import": 1,
+ "show_title_field_in_link": 1
+}

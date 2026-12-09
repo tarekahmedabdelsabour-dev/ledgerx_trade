@@ -1,0 +1,88 @@
+import ast
+import csv
+import glob
+import json
+import os
+import re
+
+PKG = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def _src(*p):
+	with open(os.path.join(PKG, *p), encoding="utf-8") as fh:
+		return fh.read()
+
+
+def _arabic():
+	with open(os.path.join(PKG, "translations", "ar.csv"), encoding="utf-8", newline="") as fh:
+		return {r[0] for r in csv.reader(fh) if len(r) >= 2 and r[1].strip()}
+
+
+def _fn(name, file="api.py"):
+	return next(n for n in ast.parse(_src(file)).body if isinstance(n, ast.FunctionDef) and n.name == name)
+
+
+def test_every_doctype_string_has_arabic():
+	ar, missing = _arabic(), set()
+	for path in glob.glob(os.path.join(PKG, "trade", "doctype", "*", "*.json")):
+		doc = json.load(open(path, encoding="utf-8"))
+		strings = {doc["name"]}
+		for f in doc["fields"]:
+			for k in ("label", "description"):
+				if f.get(k):
+					strings.add(f[k])
+			if f["fieldtype"] == "Select":
+				strings.update(o for o in (f.get("options") or "").split("\n") if o)
+		missing |= {s for s in strings if s not in ar}
+	assert not missing, sorted(missing)
+
+
+def test_every_message_in_code_has_arabic():
+	ar, missing = _arabic(), set()
+	for path in glob.glob(os.path.join(PKG, "**", "*.py"), recursive=True):
+		if "/tests/" in path or "/seed/" in path:
+			continue
+		for node in ast.walk(ast.parse(open(path, encoding="utf-8").read())):
+			if isinstance(node, ast.Call) and getattr(node.func, "id", "") == "_" and node.args \
+					and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str):
+				if node.args[0].value not in ar:
+					missing.add(node.args[0].value)
+	for path in glob.glob(os.path.join(PKG, "**", "*.js"), recursive=True):
+		missing |= {m for m in re.findall(r'__\("([^"]+)"', open(path, encoding="utf-8").read()) if m not in ar}
+	assert not missing, sorted(missing)
+
+
+def test_every_write_endpoint_is_post():
+	for name in ("apply_template", "add_shipment_documents", "add_duty_estimate", "book_landed_cost", "book_demurrage", "mark_hs_reviewed"):
+		assert "POST" in ast.unparse(_fn(name).decorator_list[0]), name
+
+
+def test_money_endpoints_check_the_role_and_lock_the_shipment():
+	for name in ("add_duty_estimate", "book_landed_cost", "book_demurrage"):
+		body = ast.unparse(_fn(name))
+		assert "_need_role(MONEY_ROLES)" in body and "_lock(" in body, name
+	assert "for_update=True" in ast.unparse(_fn("_lock"))
+	assert "_need_role(REVIEW_ROLES)" in ast.unparse(_fn("mark_hs_reviewed"))
+
+
+def test_booking_a_voucher_stays_a_draft():
+	calls = {n.func.attr for n in ast.walk(_fn("book_landed_cost")) if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)}
+	assert "submit" not in calls and "insert" in calls
+
+
+def test_no_tariff_rate_or_fee_is_hard_coded_in_code():
+	for path in glob.glob(os.path.join(PKG, "**", "*.py"), recursive=True):
+		if "/tests/" in path:
+			continue
+		for node in ast.walk(ast.parse(open(path, encoding="utf-8").read())):
+			if isinstance(node, ast.Name) and re.search(r"(DUTY|TARIFF|FINE|PENALTY|FEE)_?(RATE|PCT|AMOUNT)?$", node.id):
+				raise AssertionError((path, node.id))
+
+
+def test_daily_task_isolates_each_reminder():
+	body = ast.unparse(_fn("daily", "tasks.py"))
+	assert "try" in body and "log_error" in body
+
+
+def test_version_bumped():
+	assert 'version__ = "0.1.0"' in _src("__init__.py")

@@ -1,0 +1,347 @@
+0 = until the container is collected.,صفر = حتى استلام الحاوية.
+20GP,20GP
+20RF,20RF
+20ft,20 قدم
+40GP,40GP
+40HC,40HC
+40RF,40RF
+40ft,40 قدم
+A landed cost voucher is for imports only,سند التكاليف المضافة للاستيراد فقط
+A rate must be between 0 and 100,النسبة يجب أن تكون بين 0 و100
+A record of changes. Update the amount and dates above to match.,سجل للتعديلات. حدّث المبلغ والتواريخ أعلاه لتطابقه.
+ACI Status,حالة التسجيل المسبق (ACI)
+ACI Submitted On,تاريخ تقديم التسجيل المسبق
+ACID Confirmation,تأكيد تسجيل ACID
+ACID Number,رقم ACID
+Accepted,مقبول
+Actual Arrival,الوصول الفعلي
+Add estimated duty,إضافة الجمارك المقدّرة
+Add shipment,إضافة شحنة
+Add to Item Cost,إضافة لتكلفة الصنف
+Advance Cargo Information Declaration number.,رقم إقرار المعلومات المسبقة عن الشحنة.
+Advising / Confirming Bank,البنك المبلّغ / المعزّز
+Air,جوي
+Amended,معدّل
+Amendment No.,رقم التعديل
+Amendments,التعديلات
+Amount,المبلغ
+Amount Used,المبلغ المستخدم
+Amount in Company Currency,المبلغ بعملة الشركة
+Any,أي
+"Any further percentage charged on the value, if you want it in the estimate.",أي نسبة أخرى تُحسب على القيمة، إذا أردتها في التقدير.
+Applies To,ينطبق على
+Apply documents template,تطبيق قالب المستندات
+Arrival (ETA),الوصول المتوقع
+Arrived,وصلت
+As written in the credit.,كما هو مكتوب في الاعتماد.
+At sight,بالاطلاع
+Available,المتاح
+Bank,البنك
+Bank Charges,مصاريف بنكية
+Bill of Lading / Air Waybill,بوليصة الشحن البحري / الجوي
+Bill of Lading / Air Waybill No.,رقم بوليصة الشحن
+Book demurrage,ترحيل الأرضيات
+Book landed cost,ترحيل تكلفة الشحنة
+Booked,تم الترحيل
+Both,الاثنين
+Cancelled,ملغي
+Cash the bank holds against the credit (imports).,التأمين النقدي الذي يحتجزه البنك مقابل الاعتماد (الاستيراد).
+Category,الفئة
+Certificate of Origin,شهادة المنشأ
+Chargeable Days,أيام محتسبة
+Charges Start,بداية الاحتساب
+"Choose a template, or set a default one in Trade Settings",اختر قالباً، أو حدد قالباً افتراضياً في إعدادات التجارة
+Choose the document type,اختر نوع المستند
+Choose the document type for these files,اختر نوع المستند لهذه الملفات
+Clearance,التخليص
+Cleared,تم التخليص
+Closed,مغلق
+Collected From Port,تم الاستلام من الميناء
+Commercial Invoice,فاتورة تجارية
+Company,الشركة
+Container Free Days,أيام الإعفاء للحاويات
+Container No.,رقم الحاوية
+Container Size,حجم الحاوية
+Container not found on this shipment,الحاوية غير موجودة في هذه الشحنة
+Container {0}: the free days end on {1},الحاوية {0}: تنتهي أيام الإعفاء يوم {1}
+Container {0}: the free days have ended and charges are running,الحاوية {0}: انتهت أيام الإعفاء والغرامات تُحتسب
+Container {0}: the tariff is in {1} but the shipment is in {2},الحاوية {0}: التعريفة بعملة {1} والشحنة بعملة {2}
+Containers,الحاويات
+Copies,عدد النسخ
+Copy from the customs tariff. LedgerX has no built-in rates.,انسخها من التعريفة الجمركية. LedgerX ليس به نسب جاهزة.
+Cost,التكلفة
+Cost Name,اسم التكلفة
+Cost row {0} is already booked in {1} and cannot be changed,بند التكلفة {0} تم ترحيله في {1} ولا يمكن تعديله
+Cost row {0} is already booked in {1} and cannot be deleted,بند التكلفة {0} تم ترحيله في {1} ولا يمكن حذفه
+Costs,التكاليف
+Country of Origin,بلد المنشأ
+Create a cost type with the category Customs Duty first,أنشئ نوع تكلفة بفئة الرسوم الجمركية أولاً
+Create a cost type with the category Demurrage first,أنشئ نوع تكلفة بفئة الأرضيات أولاً
+Currency,العملة
+Custom Fields,حقول مخصصة
+Customer,العميل
+Customs Clearance,التخليص الجمركي
+Customs Clearance Fees,رسوم التخليص الجمركي
+Customs Declaration,البيان الجمركي
+Customs Declaration No.,رقم البيان الجمركي
+Customs Duty,رسوم جمركية
+Customs Duty %,نسبة الجمارك %
+Customs Release Date,تاريخ الإفراج الجمركي
+Daily Rates,الأسعار اليومية
+Daily Reminders,التذكيرات اليومية
+Date,التاريخ
+Dates,التواريخ
+Day 1 is the first chargeable day after the free days. Copy the rates from the shipping line's published tariff.,اليوم 1 هو أول يوم محتسب بعد أيام الإعفاء. انسخ الأسعار من تعريفة شركة الملاحة المنشورة.
+Days after discharge before charges start. Copy from the shipping line's tariff.,عدد الأيام بعد التفريغ قبل بدء الاحتساب. انسخها من تعريفة شركة الملاحة.
+Days to Present Documents,أيام تقديم المستندات
+Days to Present Documents After Shipment,أيام تقديم المستندات بعد الشحن
+Default only. Check the current rule with your customs broker and change it here.,قيمة مبدئية فقط. تأكد من القاعدة الحالية مع المخلّص الجمركي وغيّرها هنا.
+Default only. The credit's own terms decide: write them on each letter of credit.,قيمة مبدئية فقط. شروط الاعتماد نفسه هي الحاكمة: اكتبها في كل اعتماد.
+Defaults,القيم الافتراضية
+Deferred,آجل
+Delivered,تم التسليم
+Delivered On,تاريخ التسليم
+Delivery Order,إذن تسليم
+Demurrage,غرامات التأخير (أرضيات)
+Demurrage Booked,تم ترحيل الأرضيات
+Demurrage Tariff,تعريفة الأرضيات
+Demurrage for container {0} is already booked,أرضيات الحاوية {0} تم ترحيلها بالفعل
+Demurrage {0},أرضيات {0}
+Departure (ETD),المغادرة المتوقعة
+Departure minus the hours set in Trade Settings. Confirm the current rule with your customs broker.,وقت المغادرة ناقص الساعات المحددة في إعدادات التجارة. تأكد من القاعدة الحالية مع المخلّص الجمركي.
+Description,الوصف
+Direction,الاتجاه
+Discharge Date,تاريخ التفريغ
+Discrepancy,ملاحظة بنك
+Discrepant,به ملاحظات
+Document,المستند
+Document Date,تاريخ المستند
+Document Name,اسم المستند
+Document No.,رقم المستند
+Document Type,نوع المستند
+Documents,المستندات
+Documents Presented,المستندات المقدّمة
+Documents the Bank Requires,المستندات التي يطلبها البنك
+Draft,مسودة
+Effective From,ساري من
+Egyptian Procedures,الإجراءات المصرية
+Empty Returned,تم رد الحاوية فارغة
+Enter the credit amount,أدخل مبلغ الاعتماد
+Enter the customs duty rate before reviewing,أدخل نسبة الجمارك قبل المراجعة
+Enter the exchange rate to estimate the duty,أدخل سعر الصرف لتقدير الجمارك
+Enter the exchange rate: {0},أدخل سعر الصرف: {0}
+Enter the gate-out or empty return date before booking,أدخل تاريخ الخروج من الميناء أو رد الحاوية فارغة قبل الترحيل
+"Entered by hand. LedgerX does not connect to Nafeza, ACI or UCR.",تُدخل يدوياً. LedgerX غير متصل بنافذة أو ACI أو UCR.
+Estimate,تقدير
+Estimated Duty and Taxes,الجمارك والضرائب المقدّرة
+Estimated duty,الجمارك المقدّرة
+Events,الأحداث
+Exchange Difference,فروق عملة
+Exchange Rate,سعر الصرف
+Expense Account,حساب المصروف
+Expired,منتهي
+Expiry Date,تاريخ الانتهاء
+Export,تصدير
+Export (we are the beneficiary),تصدير (نحن المستفيد)
+Export Documents Template,قالب مستندات التصدير
+Export Release Document,مستند الإفراج عن التصدير
+File,الملف
+Free Days,أيام الإعفاء
+Freight,الشحن
+From,من
+From Day,من يوم
+From the credit's terms. Empty = the default in Trade Settings.,من شروط الاعتماد. الفراغ = القيمة الافتراضية في إعدادات التجارة.
+Goods,البضاعة
+HS Code,كود النظام المنسق (HS)
+HS code not found,كود HS غير موجود
+Held,محتجزة
+Import,استيراد
+Import & Export,الاستيراد والتصدير
+Import (we are the applicant),استيراد (نحن مقدّم الطلب)
+Import Documents Template,قالب مستندات الاستيراد
+Imports only: the cost is spread over the received items through a Landed Cost Voucher.,للاستيراد فقط: توزَّع التكلفة على الأصناف المستلمة عن طريق سند التكاليف المضافة.
+In Transit,في الطريق
+In progress,جارٍ
+In the shipment currency.,بعملة الشحنة.
+Incoterm,شرط التسليم (Incoterm)
+Inland Transport,نقل داخلي
+Inspection Certificate,شهادة فحص
+Insurance,تأمين
+Insurance Certificate,شهادة التأمين
+Invoice / Reference,الفاتورة / المرجع
+Issue Date,تاريخ الإصدار
+Issued,صادر
+Issuing Bank,البنك المُصدر
+Item,الصنف
+L/C Number,رقم الاعتماد
+Land,بري
+Landed Cost Voucher,سند التكاليف المضافة
+Landed cost voucher {0} created as a draft,تم إنشاء سند التكاليف المضافة {0} كمسودة
+Latest Shipment Date,آخر ميعاد للشحن
+Letter of Credit,اعتماد مستندي
+Letter of credit {0} expires soon,الاعتماد {0} ينتهي قريباً
+Letter of credit {0} has expired,الاعتماد {0} انتهت صلاحيته
+Letter of credit {0}: the latest shipment date has passed,الاعتماد {0}: فات آخر ميعاد للشحن
+Letter of credit {0}: the latest shipment date is close,الاعتماد {0}: آخر ميعاد للشحن قريب
+Link a submitted Purchase Receipt to this shipment first,اربط إيصال استلام مشتريات معتمداً بهذه الشحنة أولاً
+"Link the purchase order, receipt and invoice, and the sales order and invoice of this shipment. Profit is worked out from the invoices.",اربط أمر الشراء والاستلام والفاتورة وأمر البيع والفاتورة الخاصة بالشحنة. الربح يُحسب من الفواتير.
+Linked Documents,المستندات المرتبطة
+Margin,الهامش
+Margin %,هامش %
+Margin Amount,مبلغ التأمين
+Mark as reviewed,تأكيد المراجعة
+Missing,ناقص
+Missing Documents,المستندات الناقصة
+Missing Required Documents,المستندات المطلوبة الناقصة
+Nafeza Declaration No.,رقم بيان نافذة
+Negative for a favourable difference.,بالسالب إذا كان الفرق في صالحك.
+New Amount,المبلغ الجديد
+New Expiry,انتهاء جديد
+New Latest Shipment,آخر شحن جديد
+New shipment,شحنة جديدة
+No files were sent,لم يتم إرسال أي ملفات
+No sales invoice linked,لا توجد فاتورة مبيعات مرتبطة
+Not applicable,لا ينطبق
+Not required,غير مطلوب
+Not reviewed,لم تُراجع
+Not started,لم يبدأ
+Not yet invoiced. Replace with the real amount when the invoice arrives.,لم تُفوتر بعد. استبدلها بالمبلغ الحقيقي عند وصول الفاتورة.
+Note,ملاحظة
+Notes,ملاحظات
+Open letter of credit,فتح الاعتماد
+Other,أخرى
+Other Costs,تكاليف أخرى
+Other Duties and Taxes %,رسوم وضرائب أخرى %
+Packing List,قائمة التعبئة
+Paid,مدفوع
+Payment Terms,شروط الدفع
+Pending,قيد الانتظار
+Port and Terminal,الميناء والمحطة
+Port and Terminal Charges,رسوم الميناء والمحطة
+Port of Discharge,ميناء التفريغ
+Port of Loading,ميناء الشحن
+Present Documents By,آخر ميعاد لتقديم المستندات
+Presented,تم التقديم
+Profit,الربح
+Proof of Payment,إثبات الدفع
+Purchase Order / Sales Contract,أمر شراء / عقد بيع
+Purchase and Sales Documents,مستندات الشراء والبيع
+Quantity,الكمية
+Rate Not Reviewed,النسبة لم تُراجع
+Rate Per Day,السعر لليوم
+Rates,النسب
+Received,مستلم
+Receives the reminders. Empty = the creator.,يستلم التذكيرات. الفراغ = منشئ السجل.
+Registration (ACI),التسجيل المسبق (ACI)
+Rejected,مرفوض
+Released,تم الإفراج
+Reminders,التذكيرات
+Required,مطلوب
+Required Documents,المستندات المطلوبة
+Responsible,المسؤول
+Revenue,الإيرادات
+Review,المراجعة
+Review Status,حالة المراجعة
+Reviewed,تمت المراجعة
+Reviewed By,راجعها
+Reviewed On,تاريخ المراجعة
+Row {0}: you do not have access to {1} {2},الصف {0}: ليس لديك صلاحية على {1} {2}
+Row {0}: {1} cannot be linked to a shipment,الصف {0}: لا يمكن ربط {1} بالشحنة
+Row {0}: {1} {2} is listed twice,الصف {0}: {1} {2} مكرر
+Sea,بحري
+Seal No.,رقم الختم
+Seeded,تم التجهيز المبدئي
+Send at most {0} files at a time,أرسل {0} ملف على الأكثر في المرة الواحدة
+Set an expense account on the cost type of row {0},حدد حساب مصروف في نوع التكلفة للصف {0}
+Shipment,الشحنة
+Shipment Currency,عملة الشحنة
+Shipment Date,تاريخ الشحن
+Shipment Profitability,ربحية الشحنات
+Shipment currency to the company currency. Used for the duty estimate.,من عملة الشحنة إلى عملة الشركة. يُستخدم في تقدير الجمارك.
+Shipment {0} is listed twice,الشحنة {0} مكررة
+Shipment {0}: start the ACI registration soon,الشحنة {0}: ابدأ التسجيل المسبق (ACI) قريباً
+Shipment {0}: the ACI registration deadline has passed,الشحنة {0}: فات ميعاد التسجيل المسبق (ACI)
+Shipment {0}: {1} required documents are still missing,الشحنة {0}: ما زال {1} من المستندات المطلوبة ناقصاً
+Shipments,الشحنات
+Shipments Under This Credit,الشحنات تحت هذا الاعتماد
+Shipping Line,شركة الملاحة
+Shipping Line / Carrier,شركة الملاحة / الناقل
+Show profit,عرض الربح
+Size,الحجم
+Standard Export,تصدير قياسي
+Standard Import,استيراد قياسي
+Start ACI By,ابدأ التسجيل المسبق قبل
+Start Registration This Many Hours Before Departure,ابدأ التسجيل قبل المغادرة بهذا العدد من الساعات
+Status,الحالة
+Submitted,تم التقديم
+Supplier,المورد
+Tariff Name,اسم التعريفة
+Template Name,اسم القالب
+Terms and Dates,الشروط والتواريخ
+The account the Landed Cost Voucher credits. Required to book this cost.,الحساب الذي يُقيَّد دائناً في سند التكاليف المضافة. مطلوب لترحيل هذه التكلفة.
+The documents every shipment of this kind should have. Adjust them to what your customs broker and bank ask for.,المستندات التي يجب أن تكون في كل شحنة من هذا النوع. عدّلها حسب ما يطلبه المخلّص والبنك.
+The expiry date is before the issue date,تاريخ الانتهاء قبل تاريخ الإصدار
+The file {0} cannot be added to a shipment,لا يمكن إضافة الملف {0} إلى الشحنة
+The invoices linked to this shipment have no sales invoice yet,لا توجد فاتورة مبيعات مرتبطة بهذه الشحنة بعد
+The latest shipment date is after the expiry date,آخر ميعاد للشحن بعد تاريخ انتهاء الاعتماد
+The shipments use more than the credit allows (amount plus tolerance),الشحنات تتجاوز ما يسمح به الاعتماد (المبلغ مع نسبة السماح)
+There are no costs left to book,لا توجد تكاليف متبقية للترحيل
+There is no demurrage to book for container {0},لا توجد أرضيات لترحيلها للحاوية {0}
+This rate is already reviewed,هذه النسبة تمت مراجعتها بالفعل
+This template is for {0} shipments,هذا القالب لشحنات {0}
+Title,العنوان
+To,إلى
+To Day,إلى يوم
+To the company currency. Left empty when the currency is the company's.,إلى عملة الشركة. تُترك فارغة إذا كانت العملة هي عملة الشركة.
+Tolerance %,نسبة السماح %
+Total Costs,إجمالي التكاليف
+Tracking,التتبع
+Trade,الاستيراد والتصدير
+Trade Container,حاوية
+Trade Cost Type,نوع تكلفة
+Trade Demurrage Tariff,تعريفة أرضيات
+Trade Demurrage Tier,شريحة أرضيات
+Trade Document Template,قالب مستندات
+Trade Document Template Item,بند قالب المستندات
+Trade Document Type,نوع مستند تجاري
+Trade HS Code,كود HS
+Trade LC Amendment,تعديل اعتماد
+Trade LC Document,مستند اعتماد
+Trade LC Shipment,شحنة اعتماد
+Trade Letter of Credit,اعتماد مستندي
+Trade Settings,إعدادات التجارة
+Trade Shipment,شحنة
+Trade Shipment Cost,تكلفة شحنة
+Trade Shipment Document,مستند شحنة
+Trade Shipment Event,حدث شحنة
+Trade Shipment Item,صنف شحنة
+Trade Shipment Link,ارتباط شحنة
+Transport,النقل
+Transport Mode,وسيلة النقل
+Type,النوع
+UCR Number,رقم UCR
+UCR Status,حالة UCR
+Unit,الوحدة
+Upload documents,رفع مستندات
+Usance,آجل (Usance)
+Usance Days,أيام الأجل
+Utilised,المستخدم
+Value,القيمة
+Verified,تم التحقق
+Vessel / Flight,السفينة / الرحلة
+Voyage No.,رقم الرحلة
+Warn About Containers This Many Days Before Free Days End,نبّه للحاويات قبل انتهاء أيام الإعفاء بهذا العدد من الأيام
+Warn About Letters of Credit This Many Days Before a Date,نبّه للاعتمادات قبل أي ميعاد بهذا العدد من الأيام
+Warn About Missing Documents This Many Days Before Arrival,نبّه للمستندات الناقصة قبل الوصول بهذا العدد من الأيام
+Warn This Many Hours Before the Deadline,نبّه قبل الميعاد بهذا العدد من الساعات
+Weight (kg),الوزن (كجم)
+What Changed,ما الذي تغيّر
+What Happened,ماذا حدث
+When,متى
+Where,أين
+You do not have permission for this action,ليس لديك صلاحية لهذا الإجراء
+{0} cannot be negative,{0} لا يمكن أن يكون بالسالب
+{0} documents added,تمت إضافة {0} مستند
+{0} documents added to the checklist,تمت إضافة {0} مستند للقائمة
+{0} items have no reviewed duty rate: their duty is not in the estimate,{0} أصناف ليس لها نسبة جمارك مُراجَعة: جماركها غير مشمولة في التقدير
+{0} required documents are still missing,ما زال {0} من المستندات المطلوبة ناقصاً

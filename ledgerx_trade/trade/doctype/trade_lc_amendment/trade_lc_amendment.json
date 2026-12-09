@@ -1,0 +1,62 @@
+{
+ "actions": [],
+ "creation": "2026-12-09 21:52:14.748128",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "amendment_no",
+  "amendment_date",
+  "description",
+  "new_amount",
+  "new_expiry_date",
+  "new_latest_shipment_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "amendment_no",
+   "fieldtype": "Data",
+   "label": "Amendment No.",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amendment_date",
+   "fieldtype": "Date",
+   "label": "Date",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "What Changed",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "new_amount",
+   "fieldtype": "Currency",
+   "label": "New Amount",
+   "options": "currency"
+  },
+  {
+   "fieldname": "new_expiry_date",
+   "fieldtype": "Date",
+   "label": "New Expiry"
+  },
+  {
+   "fieldname": "new_latest_shipment_date",
+   "fieldtype": "Date",
+   "label": "New Latest Shipment"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-09 21:52:14.748128",
+ "modified_by": "Administrator",
+ "module": "Trade",
+ "name": "Trade LC Amendment",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1
+}

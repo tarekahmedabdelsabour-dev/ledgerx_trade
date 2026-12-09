@@ -1,0 +1,88 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"tr_header\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Trade</b></span>\", \"col\": 12}}, {\"id\": \"tr_sc_0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Trade Shipment\", \"col\": 3}}, {\"id\": \"tr_sc_1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Trade Letter of Credit\", \"col\": 3}}, {\"id\": \"tr_sc_2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Shipment Profitability\", \"col\": 3}}, {\"id\": \"tr_sc_3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Missing Documents\", \"col\": 3}}, {\"id\": \"tr_sc_4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Trade HS Code\", \"col\": 3}}, {\"id\": \"tr_sc_5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Trade Document Type\", \"col\": 3}}, {\"id\": \"tr_sc_6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Trade Document Template\", \"col\": 3}}, {\"id\": \"tr_sc_7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Trade Cost Type\", \"col\": 3}}, {\"id\": \"tr_sc_8\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Trade Demurrage Tariff\", \"col\": 3}}, {\"id\": \"tr_sc_9\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Trade Settings\", \"col\": 3}}]",
+ "creation": "2026-12-07 06:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 1,
+ "icon": "ship",
+ "idx": 1,
+ "is_hidden": 0,
+ "label": "Trade",
+ "links": [],
+ "modified": "2026-12-07 06:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Trade",
+ "name": "Trade",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 31.0,
+ "shortcuts": [
+  {
+   "label": "Trade Shipment",
+   "link_to": "Trade Shipment",
+   "type": "DocType",
+   "doc_view": "List"
+  },
+  {
+   "label": "Trade Letter of Credit",
+   "link_to": "Trade Letter of Credit",
+   "type": "DocType",
+   "doc_view": "List"
+  },
+  {
+   "label": "Shipment Profitability",
+   "link_to": "Shipment Profitability",
+   "type": "Report",
+   "report_ref_doctype": "Trade Shipment"
+  },
+  {
+   "label": "Missing Documents",
+   "link_to": "Missing Documents",
+   "type": "Report",
+   "report_ref_doctype": "Trade Shipment"
+  },
+  {
+   "label": "Trade HS Code",
+   "link_to": "Trade HS Code",
+   "type": "DocType",
+   "doc_view": "List"
+  },
+  {
+   "label": "Trade Document Type",
+   "link_to": "Trade Document Type",
+   "type": "DocType",
+   "doc_view": "List"
+  },
+  {
+   "label": "Trade Document Template",
+   "link_to": "Trade Document Template",
+   "type": "DocType",
+   "doc_view": "List"
+  },
+  {
+   "label": "Trade Cost Type",
+   "link_to": "Trade Cost Type",
+   "type": "DocType",
+   "doc_view": "List"
+  },
+  {
+   "label": "Trade Demurrage Tariff",
+   "link_to": "Trade Demurrage Tariff",
+   "type": "DocType",
+   "doc_view": "List"
+  },
+  {
+   "label": "Trade Settings",
+   "link_to": "Trade Settings",
+   "type": "DocType",
+   "doc_view": "List"
+  }
+ ]
+}

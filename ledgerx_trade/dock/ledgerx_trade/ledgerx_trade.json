@@ -1,0 +1,22 @@
+{
+ "app": "ledgerx_trade",
+ "creation": "2026-12-07 06:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "ship-soft",
+   "link_to": "Trade",
+   "link_type": "Sidebar",
+   "title": "Trade"
+  }
+ ],
+ "modified": "2026-12-07 06:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "ledgerx_trade",
+ "owner": "Administrator",
+ "standard": 1
+}

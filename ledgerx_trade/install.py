@@ -31,7 +31,43 @@ def _run(fn):
 		frappe.log_error(title=f"ledgerx_trade install step failed: {getattr(fn, '__name__', fn)}")
 
 
-STEPS = [ensure_modules, ensure_roles]
+CUSTOM_FIELDS = {
+	"Item": [dict(fieldname="trade_hs_code", fieldtype="Link", options="Trade HS Code", label="HS Code", insert_after="item_group", in_standard_filter=1)],
+}
+
+
+def ensure_custom_fields():
+	from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
+
+	create_custom_fields(CUSTOM_FIELDS, update=True)
+
+
+def seed_defaults():
+	"""Idempotent: creates what is missing, never edits or re-creates anything the user changed or deleted afterwards."""
+	from ledgerx_trade.seed.defaults import COST_TYPES, DOCUMENT_TYPES, TEMPLATES
+
+	if frappe.db.get_single_value("Trade Settings", "seeded"):
+		return
+	for name, applies in DOCUMENT_TYPES:
+		if not frappe.db.exists("Trade Document Type", name):
+			frappe.get_doc({"doctype": "Trade Document Type", "document_name": name, "applies_to": applies}).insert(ignore_permissions=True)
+	for name, (direction, rows) in TEMPLATES.items():
+		if not frappe.db.exists("Trade Document Template", name):
+			frappe.get_doc({"doctype": "Trade Document Template", "template_name": name, "direction": direction,
+			                "items": [{"document_type": d, "required": r} for d, r in rows]}).insert(ignore_permissions=True)
+	for name, (category, cap) in COST_TYPES.items():
+		if not frappe.db.exists("Trade Cost Type", name):
+			frappe.get_doc({"doctype": "Trade Cost Type", "cost_name": name, "category": category, "capitalize": cap}).insert(ignore_permissions=True)
+	settings = frappe.get_doc("Trade Settings")
+	if not settings.default_import_template:
+		settings.default_import_template = "Standard Import"
+	if not settings.default_export_template:
+		settings.default_export_template = "Standard Export"
+	settings.seeded = 1
+	settings.save(ignore_permissions=True)
+
+
+STEPS = [ensure_modules, ensure_roles, ensure_custom_fields, seed_defaults]
 
 
 def after_install():

@@ -1,0 +1,156 @@
+{
+ "actions": [],
+ "creation": "2026-12-09 21:52:14.748128",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "section_break_1",
+  "aci_lead_hours",
+  "aci_warn_hours",
+  "section_break_2",
+  "reminders_enabled",
+  "docs_alert_days",
+  "lc_alert_days",
+  "container_alert_days",
+  "section_break_3",
+  "lc_presentation_days",
+  "default_import_template",
+  "default_export_template",
+  "default_free_days",
+  "seeded"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Registration (ACI)"
+  },
+  {
+   "fieldname": "aci_lead_hours",
+   "fieldtype": "Int",
+   "label": "Start Registration This Many Hours Before Departure",
+   "default": "8",
+   "description": "Default only. Check the current rule with your customs broker and change it here."
+  },
+  {
+   "fieldname": "aci_warn_hours",
+   "fieldtype": "Int",
+   "label": "Warn This Many Hours Before the Deadline",
+   "default": "24"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Reminders"
+  },
+  {
+   "fieldname": "reminders_enabled",
+   "fieldtype": "Check",
+   "label": "Daily Reminders",
+   "default": "1"
+  },
+  {
+   "fieldname": "docs_alert_days",
+   "fieldtype": "Int",
+   "label": "Warn About Missing Documents This Many Days Before Arrival",
+   "default": "5"
+  },
+  {
+   "fieldname": "lc_alert_days",
+   "fieldtype": "Int",
+   "label": "Warn About Letters of Credit This Many Days Before a Date",
+   "default": "7"
+  },
+  {
+   "fieldname": "container_alert_days",
+   "fieldtype": "Int",
+   "label": "Warn About Containers This Many Days Before Free Days End",
+   "default": "2"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Defaults"
+  },
+  {
+   "fieldname": "lc_presentation_days",
+   "fieldtype": "Int",
+   "label": "Days to Present Documents After Shipment",
+   "default": "21",
+   "description": "Default only. The credit's own terms decide: write them on each letter of credit."
+  },
+  {
+   "fieldname": "default_import_template",
+   "fieldtype": "Link",
+   "label": "Import Documents Template",
+   "options": "Trade Document Template"
+  },
+  {
+   "fieldname": "default_export_template",
+   "fieldtype": "Link",
+   "label": "Export Documents Template",
+   "options": "Trade Document Template"
+  },
+  {
+   "fieldname": "default_free_days",
+   "fieldtype": "Int",
+   "label": "Container Free Days",
+   "default": "5"
+  },
+  {
+   "fieldname": "seeded",
+   "fieldtype": "Check",
+   "label": "Seeded",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-09 21:52:14.748128",
+ "modified_by": "Administrator",
+ "module": "Trade",
+ "name": "Trade Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "role": "Trade Admin",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Trade Manager"
+  },
+  {
+   "read": 1,
+   "role": "Trade Staff"
+  },
+  {
+   "read": 1,
+   "role": "Trade Accountant"
+  },
+  {
+   "read": 1,
+   "role": "Trade Customs Reviewer"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "icon": "fa fa-cog",
+ "issingle": 1,
+ "track_changes": 1
+}

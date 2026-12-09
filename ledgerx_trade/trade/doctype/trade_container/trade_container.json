@@ -1,0 +1,115 @@
+{
+ "actions": [],
+ "creation": "2026-12-09 21:52:14.748128",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "container_no",
+  "size",
+  "seal_no",
+  "weight_kg",
+  "demurrage_tariff",
+  "discharge_date",
+  "free_days",
+  "free_days_end",
+  "gate_out_date",
+  "empty_return_date",
+  "demurrage_days",
+  "demurrage_amount",
+  "demurrage_booked"
+ ],
+ "fields": [
+  {
+   "fieldname": "container_no",
+   "fieldtype": "Data",
+   "label": "Container No.",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "size",
+   "fieldtype": "Select",
+   "label": "Size",
+   "default": "40GP",
+   "in_list_view": 1,
+   "options": "20GP\n40GP\n40HC\n20RF\n40RF\nOther"
+  },
+  {
+   "fieldname": "seal_no",
+   "fieldtype": "Data",
+   "label": "Seal No."
+  },
+  {
+   "fieldname": "weight_kg",
+   "fieldtype": "Float",
+   "label": "Weight (kg)"
+  },
+  {
+   "fieldname": "demurrage_tariff",
+   "fieldtype": "Link",
+   "label": "Demurrage Tariff",
+   "options": "Trade Demurrage Tariff"
+  },
+  {
+   "fieldname": "discharge_date",
+   "fieldtype": "Date",
+   "label": "Discharge Date",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "free_days",
+   "fieldtype": "Int",
+   "label": "Free Days"
+  },
+  {
+   "fieldname": "free_days_end",
+   "fieldtype": "Date",
+   "label": "Charges Start",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "gate_out_date",
+   "fieldtype": "Date",
+   "label": "Collected From Port",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "empty_return_date",
+   "fieldtype": "Date",
+   "label": "Empty Returned"
+  },
+  {
+   "fieldname": "demurrage_days",
+   "fieldtype": "Int",
+   "label": "Chargeable Days",
+   "read_only": 1
+  },
+  {
+   "fieldname": "demurrage_amount",
+   "fieldtype": "Currency",
+   "label": "Demurrage",
+   "read_only": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "demurrage_booked",
+   "fieldtype": "Check",
+   "label": "Demurrage Booked",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-09 21:52:14.748128",
+ "modified_by": "Administrator",
+ "module": "Trade",
+ "name": "Trade Container",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1
+}

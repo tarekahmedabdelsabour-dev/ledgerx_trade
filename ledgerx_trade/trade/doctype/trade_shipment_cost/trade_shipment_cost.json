@@ -1,0 +1,95 @@
+{
+ "actions": [],
+ "creation": "2026-12-09 21:52:14.748128",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "cost_type",
+  "description",
+  "currency",
+  "amount",
+  "exchange_rate",
+  "amount_company",
+  "is_estimate",
+  "reference",
+  "booked_voucher"
+ ],
+ "fields": [
+  {
+   "fieldname": "cost_type",
+   "fieldtype": "Link",
+   "label": "Cost",
+   "options": "Trade Cost Type",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Data",
+   "label": "Description",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Amount",
+   "reqd": 1,
+   "in_list_view": 1,
+   "options": "currency",
+   "description": "Negative for a favourable difference."
+  },
+  {
+   "fieldname": "exchange_rate",
+   "fieldtype": "Float",
+   "label": "Exchange Rate",
+   "precision": "9",
+   "description": "To the company currency. Left empty when the currency is the company's."
+  },
+  {
+   "fieldname": "amount_company",
+   "fieldtype": "Currency",
+   "label": "Amount in Company Currency",
+   "read_only": 1,
+   "in_list_view": 1,
+   "options": "Company:company:default_currency"
+  },
+  {
+   "fieldname": "is_estimate",
+   "fieldtype": "Check",
+   "label": "Estimate",
+   "description": "Not yet invoiced. Replace with the real amount when the invoice arrives."
+  },
+  {
+   "fieldname": "reference",
+   "fieldtype": "Data",
+   "label": "Invoice / Reference"
+  },
+  {
+   "fieldname": "booked_voucher",
+   "fieldtype": "Link",
+   "label": "Landed Cost Voucher",
+   "options": "Landed Cost Voucher",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-09 21:52:14.748128",
+ "modified_by": "Administrator",
+ "module": "Trade",
+ "name": "Trade Shipment Cost",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1
+}
