@@ -53,7 +53,7 @@ def test_every_message_in_code_has_arabic():
 
 
 def test_every_write_endpoint_is_post():
-	for name in ("apply_template", "add_shipment_documents", "add_duty_estimate", "book_landed_cost", "book_demurrage", "mark_hs_reviewed", "unbook_landed_cost"):
+	for name in ("apply_template", "add_shipment_documents", "add_duty_estimate", "book_landed_cost", "book_demurrage", "mark_hs_reviewed", "unbook_landed_cost", "create_shipment_from_crm", "open_shipment_chat"):
 		assert "POST" in ast.unparse(_fn(name).decorator_list[0]), name
 
 
@@ -84,8 +84,20 @@ def test_daily_task_isolates_each_reminder():
 	assert "try" in body and "log_error" in body
 
 
+def test_crm_and_chat_are_checked_before_acting():
+	crm = ast.unparse(_fn("create_shipment_from_crm"))
+	assert "has_permission('CRM Deal', 'read'" in crm and "has_permission('Trade Shipment', 'create'" in crm and "has_permission('Customer', 'create'" in crm
+	chat = ast.unparse(_fn("open_shipment_chat"))
+	assert "has_permission('Trade Shipment', 'read', shipment" in chat and "user=user" in chat  # only people who can open it join the room
+
+
+def test_back_link_never_overwrites_another_shipments_mark():
+	src = _src("trade", "doctype", "trade_shipment", "trade_shipment.py")
+	assert "in_other_shipment" in src and "current != self.name" in src
+
+
 def test_version_bumped():
-	assert 'version__ = "0.1.0"' in _src("__init__.py")
+	assert 'version__ = "0.2.0"' in _src("__init__.py")
 
 
 def test_unbooking_needs_a_role_and_refuses_a_submitted_voucher():

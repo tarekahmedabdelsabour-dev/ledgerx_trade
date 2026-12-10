@@ -6,6 +6,7 @@ from frappe.utils import flt, today
 
 from ledgerx_trade.engine.documents import merge_template
 from ledgerx_trade.engine.uploads import MAX_BATCH, clean_urls, file_is_takeable
+from ledgerx_trade.utils.links import customer_name_from_crm, raven_channel_name
 from ledgerx_trade.utils.shipment import can_review, container_charge, resolve_free_days, split_bookable
 
 MONEY_ROLES = ("Trade Admin", "Trade Manager", "Trade Accountant", "System Manager")
@@ -125,7 +126,10 @@ def book_landed_cost(shipment):
 	for r in book:
 		lcv.append("taxes", {"description": r.get("description") or r["cost_type"], "expense_account": types[r["cost_type"]].expense_account,
 		                     "amount": r["amount_company"], "exchange_rate": 1})
+	if frappe.get_meta("Landed Cost Voucher").has_field("trade_shipment"):
+		lcv.trade_shipment = doc.name
 	lcv.insert()
+	doc.append("links", {"reference_doctype": "Landed Cost Voucher", "reference_name": lcv.name})
 	for r in doc.costs:
 		if r.name in {b["name"] for b in book}:
 			r.booked_voucher = lcv.name
@@ -221,3 +225,55 @@ def shipment_profit(shipment):
 	out["hidden_invoices"] = hidden
 	out["currency"] = frappe.get_cached_value("Company", doc.company, "default_currency")
 	return out
+
+
+@frappe.whitelist(methods=["POST"])
+def create_shipment_from_crm(deal, direction="Export"):
+	"""Turn a CRM deal into a draft shipment for its customer (created once if it does not exist yet)."""
+	if "crm" not in frappe.get_installed_apps() or not frappe.db.exists("DocType", "CRM Deal"):
+		frappe.throw(_("Frappe CRM is not installed"))
+	if direction not in ("Import", "Export"):
+		frappe.throw(_("Choose Import or Export"))
+	frappe.has_permission("CRM Deal", "read", deal, throw=True)
+	frappe.has_permission("Trade Shipment", "create", throw=True)
+	row = frappe.db.get_value("CRM Deal", deal, ["organization", "lead_name", "first_name", "last_name"], as_dict=True) or {}
+	name = customer_name_from_crm(row)
+	if not name:
+		frappe.throw(_("The CRM deal has no organization or contact name to create a customer from"))
+	existing = frappe.db.get_value("Trade Shipment", {"crm_deal": deal}) if frappe.get_meta("Trade Shipment").has_field("crm_deal") else None
+	if existing:
+		return {"shipment": existing, "created": 0}
+	company = frappe.defaults.get_user_default("Company") or frappe.db.get_single_value("Trade Settings", "company")
+	if not company:
+		frappe.throw(_("Set the company in Trade Settings first"))
+	customer = frappe.db.get_value("Customer", {"customer_name": name})
+	if not customer:
+		frappe.has_permission("Customer", "create", throw=True)
+		customer = frappe.get_doc({"doctype": "Customer", "customer_name": name, "customer_type": "Company"}).insert().name
+	values = {"doctype": "Trade Shipment", "direction": direction, "company": company, "customer": customer, "title": name,
+	          "currency": frappe.get_cached_value("Company", company, "default_currency")}
+	if frappe.get_meta("Trade Shipment").has_field("crm_deal"):
+		values["crm_deal"] = deal
+	return {"shipment": frappe.get_doc(values).insert().name, "created": 1}
+
+
+@frappe.whitelist(methods=["POST"])
+def open_shipment_chat(shipment):
+	"""Open (creating once) a private Raven room for the shipment; only people who can open the shipment are added."""
+	if "raven" not in frappe.get_installed_apps():
+		frappe.throw(_("Raven is not installed"))
+	frappe.has_permission("Trade Shipment", "read", shipment, throw=True)
+	doc = frappe.get_doc("Trade Shipment", shipment)
+	channel = frappe.db.get_value("Raven Channel", {"linked_doctype": "Trade Shipment", "linked_document": shipment})
+	if not channel:
+		workspace = frappe.db.get_value("Raven Workspace", {}, "name") if frappe.db.exists("DocType", "Raven Workspace") else None
+		ch = frappe.get_doc({"doctype": "Raven Channel", "channel_name": raven_channel_name(shipment), "type": "Private", "channel_description": doc.title,
+		                     "linked_doctype": "Trade Shipment", "linked_document": shipment, "workspace": workspace})
+		ch.insert(ignore_permissions=True)
+		channel = ch.name
+	for user in {doc.responsible, doc.owner, frappe.session.user} - {None}:
+		if not frappe.db.get_value("User", user, "enabled") or not frappe.has_permission("Trade Shipment", "read", shipment, user=user):
+			continue
+		if not frappe.db.exists("Raven Channel Member", {"channel_id": channel, "user_id": user}):
+			frappe.get_doc({"doctype": "Raven Channel Member", "channel_id": channel, "user_id": user}).insert(ignore_permissions=True)
+	return {"channel": channel, "workspace": frappe.db.get_value("Raven Channel", channel, "workspace")}

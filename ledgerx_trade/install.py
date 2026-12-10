@@ -31,15 +31,24 @@ def _run(fn):
 		frappe.log_error(title=f"ledgerx_trade install step failed: {getattr(fn, '__name__', fn)}")
 
 
-CUSTOM_FIELDS = {
-	"Item": [dict(fieldname="trade_hs_code", fieldtype="Link", options="Trade HS Code", label="HS Code", insert_after="item_group", in_standard_filter=1)],
-}
+def custom_fields():
+	from ledgerx_trade.utils.links import BACKLINKED
+
+	out = {"Item": [dict(fieldname="trade_hs_code", fieldtype="Link", options="Trade HS Code", label="HS Code", insert_after="item_group", in_standard_filter=1)]}
+	for dt in BACKLINKED:  # the shipment shows on the linked document too (set by the shipment, never typed)
+		field = dict(fieldname="trade_shipment", fieldtype="Link", options="Trade Shipment", label="Trade Shipment", read_only=1, no_copy=1, in_standard_filter=1)
+		if frappe.get_meta(dt).has_field("company"):
+			field["insert_after"] = "company"
+		out[dt] = [field]
+	if frappe.db.exists("DocType", "CRM Deal"):
+		out["Trade Shipment"] = [dict(fieldname="crm_deal", fieldtype="Link", options="CRM Deal", label="CRM Deal", read_only=1, no_copy=1, insert_after="customer")]
+	return out
 
 
 def ensure_custom_fields():
 	from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 
-	create_custom_fields(CUSTOM_FIELDS, update=True)
+	create_custom_fields(custom_fields(), update=True)
 
 
 def seed_defaults():

@@ -1,6 +1,25 @@
 frappe.ui.form.on("Trade Shipment", {
 	refresh(frm) {
-		if (frm.is_new()) return;
+		if (frm.is_new()) {
+			frm.add_custom_button(__("Create from CRM"), () => {
+				const d = new frappe.ui.Dialog({
+					title: __("Create from CRM"),
+					fields: [
+						{ fieldname: "deal", fieldtype: "Link", options: "CRM Deal", label: __("CRM Deal"), reqd: 1 },
+						{ fieldname: "direction", fieldtype: "Select", label: __("Direction"), options: "Export\nImport", default: "Export", reqd: 1 },
+					],
+					primary_action_label: __("Create"),
+					primary_action(v) {
+						frappe.call({
+							method: "ledgerx_trade.api.create_shipment_from_crm", type: "POST", args: v, freeze: true,
+							callback: (r) => { d.hide(); r.message && frappe.set_route("Form", "Trade Shipment", r.message.shipment); },
+						});
+					},
+				});
+				d.show();
+			});
+			return;
+		}
 		const call = (method, args, done) => {
 			if (frm.is_dirty()) {
 				frappe.msgprint(__("Save the shipment first"));
@@ -8,6 +27,14 @@ frappe.ui.form.on("Trade Shipment", {
 			}
 			frappe.call({ method: "ledgerx_trade.api." + method, type: "POST", args: Object.assign({ shipment: frm.doc.name }, args || {}), freeze: true, callback: (r) => done && done(r.message) });
 		};
+
+		frm.add_custom_button(__("Open chat room"), () => {
+			frappe.call({
+				method: "ledgerx_trade.api.open_shipment_chat", type: "POST", args: { shipment: frm.doc.name }, freeze: true,
+				callback: (r) => r.message && window.open(
+					"/raven" + (r.message.workspace ? "/" + encodeURIComponent(r.message.workspace) + "/" + encodeURIComponent(r.message.channel) : ""), "_blank"),
+			});
+		}, __("Actions"));
 
 		frm.add_custom_button(__("Apply documents template"), () => call("apply_template", {}, (m) => {
 			frappe.show_alert({ message: __("{0} documents added to the checklist", [m.added]), indicator: "green" });

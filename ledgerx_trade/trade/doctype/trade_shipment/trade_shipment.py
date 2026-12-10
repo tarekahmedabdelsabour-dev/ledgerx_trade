@@ -6,6 +6,7 @@ from frappe.utils import get_datetime, getdate, today
 from ledgerx_trade.engine.aci import aci_deadline
 from ledgerx_trade.engine.demurrage import free_days_end
 from ledgerx_trade.engine.documents import missing_required
+from ledgerx_trade.utils.links import BACKLINKED, backlink_changes, in_other_shipment
 from ledgerx_trade.utils.shipment import LINKABLE, booked_row_problems, container_charge, cost_rows, item_rows, resolve_free_days
 
 
@@ -21,6 +22,26 @@ class TradeShipment(Document):
 		self._links()
 		self._aci()
 		self._containers()
+
+	def on_update(self):
+		"""Show the shipment on the linked documents (a read-only field), and take it off those that were unlinked."""
+		before = self.get_doc_before_save()
+		pairs = lambda doc: [(r.reference_doctype, r.reference_name) for r in (doc.links if doc else [])]  # noqa: E731
+		to_set, to_clear = backlink_changes(pairs(before), pairs(self))
+		self._write_backlinks(to_set, self.name)
+		self._write_backlinks(to_clear, None)
+
+	def on_trash(self):
+		self._write_backlinks(backlink_changes([(r.reference_doctype, r.reference_name) for r in self.links], [])[1], None)
+
+	def _write_backlinks(self, pairs, value):
+		for dt, name in pairs:
+			if not frappe.get_meta(dt).has_field("trade_shipment") or not frappe.db.exists(dt, name):
+				continue
+			current = frappe.db.get_value(dt, name, "trade_shipment")
+			if value is None and current != self.name:
+				continue  # never clear another shipment's mark
+			frappe.db.set_value(dt, name, "trade_shipment", value, update_modified=False)
 
 	def _protect_booked_costs(self):
 		"""Booked rows are frozen on the server: a read-only flag is not enforced for API writes."""
@@ -77,6 +98,10 @@ class TradeShipment(Document):
 			seen.add(key)
 			if not frappe.has_permission(r.reference_doctype, "read", r.reference_name):
 				frappe.throw(_("Row {0}: you do not have access to {1} {2}").format(r.idx, r.reference_doctype, r.reference_name))
+			if r.reference_doctype in BACKLINKED and frappe.get_meta(r.reference_doctype).has_field("trade_shipment"):
+				other = frappe.db.get_value(r.reference_doctype, r.reference_name, "trade_shipment")
+				if in_other_shipment(other, self.name):
+					frappe.throw(_("Row {0}: {1} {2} already belongs to shipment {3}").format(r.idx, r.reference_doctype, r.reference_name, other))
 
 	def _documents(self):
 		self.missing_documents = len(missing_required([r.as_dict() for r in self.documents]))

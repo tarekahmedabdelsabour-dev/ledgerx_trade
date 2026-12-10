@@ -54,7 +54,7 @@ def lc_figures(amount, tolerance_pct, margin_pct, shipments):
 	return {"utilised": utilised, "available": b["available"], "margin_amount": round(float(amount or 0) * float(margin_pct or 0) / 100, 2)}
 
 
-LINKABLE = ("Purchase Order", "Purchase Receipt", "Purchase Invoice", "Sales Order", "Sales Invoice", "Delivery Note",
+LINKABLE = ("Car", "Purchase Order", "Purchase Receipt", "Purchase Invoice", "Sales Order", "Sales Invoice", "Delivery Note",
             "Landed Cost Voucher", "Payment Entry", "Journal Entry")
 
 

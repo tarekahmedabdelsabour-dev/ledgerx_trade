@@ -203,3 +203,14 @@ AR.update({
 	"{0} linked invoices are not visible to you and are not counted": "{0} فاتورة مرتبطة غير ظاهرة لك ولا تُحتسب",
 	"Release booked costs": "تحرير التكاليف المرحّلة", "Landed Cost Voucher": "سند التكاليف المضافة",
 })
+
+AR.update({
+	"Create from CRM": "إنشاء من CRM", "CRM Deal": "صفقة CRM", "Open chat room": "فتح غرفة الدردشة", "Actions": "إجراءات",
+	"Trade Shipment": "الشحنة", "Document Type": "نوع المستند",
+	"Row {0}: {1} {2} already belongs to shipment {3}": "الصف {0}: {1} {2} تابع بالفعل للشحنة {3}",
+	"Frappe CRM is not installed": "Frappe CRM غير مثبّت", "Choose Import or Export": "اختر استيراد أو تصدير",
+	"The CRM deal has no organization or contact name to create a customer from": "صفقة CRM ليس بها اسم جهة أو شخص لإنشاء عميل منه",
+	"Set the company in Trade Settings first": "حدد الشركة في إعدادات التجارة أولاً", "Raven is not installed": "Raven غير مثبّت",
+})
+
+AR.update({"Create": "إنشاء"})

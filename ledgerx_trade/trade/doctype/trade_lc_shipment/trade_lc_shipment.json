@@ -1,6 +1,6 @@
 {
  "actions": [],
- "creation": "2026-12-09 21:59:35.847101",
+ "creation": "2026-12-10 06:04:15.879196",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -41,7 +41,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-09 21:59:35.847101",
+ "modified": "2026-12-10 06:04:15.879196",
  "modified_by": "Administrator",
  "module": "Trade",
  "name": "Trade LC Shipment",

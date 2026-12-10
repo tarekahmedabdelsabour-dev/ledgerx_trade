@@ -20,6 +20,7 @@ ACI Submitted On,تاريخ تقديم التسجيل المسبق
 ACID Confirmation,تأكيد تسجيل ACID
 ACID Number,رقم ACID
 Accepted,مقبول
+Actions,إجراءات
 Actual Arrival,الوصول الفعلي
 Add estimated duty,إضافة الجمارك المقدّرة
 Add shipment,إضافة شحنة
@@ -50,6 +51,7 @@ Book demurrage,ترحيل الأرضيات
 Book landed cost,ترحيل تكلفة الشحنة
 Booked,تم الترحيل
 Both,الاثنين
+CRM Deal,صفقة CRM
 Cancelled,ملغي
 Cash the bank holds against the credit (imports).,التأمين النقدي الذي يحتجزه البنك مقابل الاعتماد (الاستيراد).
 Category,الفئة
@@ -57,6 +59,7 @@ Certificate of Origin,شهادة المنشأ
 Chargeable Days,أيام محتسبة
 Charges Start,بداية الاحتساب
 "Charges stop at this date, or at the gate-out date if this is empty.",تتوقف الغرامات عند هذا التاريخ، أو عند تاريخ الخروج من الميناء إن كان فارغاً.
+Choose Import or Export,اختر استيراد أو تصدير
 "Choose a template, or set a default one in Trade Settings",اختر قالباً، أو حدد قالباً افتراضياً في إعدادات التجارة
 Choose the document type,اختر نوع المستند
 Choose the document type for these files,اختر نوع المستند لهذه الملفات
@@ -86,8 +89,10 @@ Cost row {0} is already booked in {1} and cannot be deleted,بند التكلف�
 Costs,التكاليف
 Costs released from voucher {0},تم تحرير التكاليف من السند {0}
 Country of Origin,بلد المنشأ
+Create,إنشاء
 Create a cost type with the category Customs Duty first,أنشئ نوع تكلفة بفئة الرسوم الجمركية أولاً
 Create a cost type with the category Demurrage first,أنشئ نوع تكلفة بفئة الأرضيات أولاً
+Create from CRM,إنشاء من CRM
 Currency,العملة
 Custom Fields,حقول مخصصة
 Customer,العميل
@@ -159,6 +164,7 @@ Export (we are the beneficiary),تصدير (نحن المستفيد)
 Export Documents Template,قالب مستندات التصدير
 Export Release Document,مستند الإفراج عن التصدير
 File,الملف
+Frappe CRM is not installed,Frappe CRM غير مثبّت
 Free Days,أيام الإعفاء
 Freight,الشحن
 From,من
@@ -223,6 +229,7 @@ Not started,لم يبدأ
 Not yet invoiced. Replace with the real amount when the invoice arrives.,لم تُفوتر بعد. استبدلها بالمبلغ الحقيقي عند وصول الفاتورة.
 Note,ملاحظة
 Notes,ملاحظات
+Open chat room,فتح غرفة الدردشة
 Open letter of credit,فتح الاعتماد
 Other,أخرى
 Other Costs,تكاليف أخرى
@@ -246,6 +253,7 @@ Quantity,الكمية
 Rate Not Reviewed,النسبة لم تُراجع
 Rate Per Day,السعر لليوم
 Rates,النسب
+Raven is not installed,Raven غير مثبّت
 Received,مستلم
 Receives the reminders. Empty = the creator.,يستلم التذكيرات. الفراغ = منشئ السجل.
 Registration (ACI),التسجيل المسبق (ACI)
@@ -264,6 +272,7 @@ Reviewed By,راجعها
 Reviewed On,تاريخ المراجعة
 Row {0}: you do not have access to {1} {2},الصف {0}: ليس لديك صلاحية على {1} {2}
 Row {0}: {1} cannot be linked to a shipment,الصف {0}: لا يمكن ربط {1} بالشحنة
+Row {0}: {1} {2} already belongs to shipment {3},الصف {0}: {1} {2} تابع بالفعل للشحنة {3}
 Row {0}: {1} {2} is listed twice,الصف {0}: {1} {2} مكرر
 Save the shipment first,احفظ الشحنة أولاً
 Sea,بحري
@@ -271,6 +280,7 @@ Seal No.,رقم الختم
 Seeded,تم التجهيز المبدئي
 Send at most {0} files at a time,أرسل {0} ملف على الأكثر في المرة الواحدة
 Set an expense account on the cost type of row {0},حدد حساب مصروف في نوع التكلفة للصف {0}
+Set the company in Trade Settings first,حدد الشركة في إعدادات التجارة أولاً
 Shipment,الشحنة
 Shipment Currency,عملة الشحنة
 Shipment Date,تاريخ الشحن
@@ -296,6 +306,7 @@ Supplier,المورد
 Tariff Name,اسم التعريفة
 Template Name,اسم القالب
 Terms and Dates,الشروط والتواريخ
+The CRM deal has no organization or contact name to create a customer from,صفقة CRM ليس بها اسم جهة أو شخص لإنشاء عميل منه
 The account the Landed Cost Voucher credits. Required to book this cost.,الحساب الذي يُقيَّد دائناً في سند التكاليف المضافة. مطلوب لترحيل هذه التكلفة.
 The discharge day is not counted. Check how your shipping line counts and adjust the free days.,يوم التفريغ لا يُحسب. تأكد من طريقة احتساب شركة الملاحة وعدّل أيام الإعفاء.
 The documents every shipment of this kind should have. Adjust them to what your customs broker and bank ask for.,المستندات التي يجب أن تكون في كل شحنة من هذا النوع. عدّلها حسب ما يطلبه المخلّص والبنك.
@@ -331,7 +342,7 @@ Trade LC Document,مستند اعتماد
 Trade LC Shipment,شحنة اعتماد
 Trade Letter of Credit,اعتماد مستندي
 Trade Settings,إعدادات التجارة
-Trade Shipment,شحنة
+Trade Shipment,الشحنة
 Trade Shipment Cost,تكلفة شحنة
 Trade Shipment Document,مستند شحنة
 Trade Shipment Event,حدث شحنة
