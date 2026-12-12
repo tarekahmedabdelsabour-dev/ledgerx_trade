@@ -2,10 +2,11 @@
 Run from the repo root: python3 tools/gen_desk.py"""
 import json
 import os
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PKG = os.path.join(ROOT, "ledgerx_trade")
-STAMP = "2026-12-12 05:00:00.000000"
+STAMP = "2026-12-12 07:00:00.000000"
 APP, MODULE, TITLE = "ledgerx_trade", "Trade", "Trade"
 
 # (label, link_to, link_type, icon, report_ref_doctype)
@@ -21,6 +22,13 @@ ITEMS = [
 	("Trade Demurrage Tariff", "Trade Demurrage Tariff", "DocType", "clock", None),
 	("Trade Settings", "Trade Settings", "DocType", "settings", None),
 ]
+
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import dash  # noqa: E402
+
+CARDS = [('Trade Open Shipments', 'Trade Shipment', [('status', 'not in', ['Delivered', 'Closed', 'Cancelled'])]), ('Trade Shipments In Transit', 'Trade Shipment', [('status', '=', 'In Transit')]), ('Trade Shipments Missing Documents', 'Trade Shipment', [('missing_documents', '>', 0), ('status', 'not in', ['Delivered', 'Closed', 'Cancelled'])]), ('Trade Open Letters of Credit', 'Trade Letter of Credit', [('status', 'in', ['Issued', 'Amended', 'Documents Presented', 'Accepted'])])]
+CHARTS = [{'name': 'Trade Shipments by Status', 'doctype': 'Trade Shipment', 'kind': 'group', 'by': 'status', 'type': 'Donut'}, {'name': 'Trade Shipments by Direction', 'doctype': 'Trade Shipment', 'kind': 'group', 'by': 'direction', 'type': 'Pie'}, {'name': 'Trade Shipments per Month', 'doctype': 'Trade Shipment', 'kind': 'Count', 'date': 'creation', 'timespan': 'Last Year', 'interval': 'Monthly', 'type': 'Bar', 'col': 12}]
 
 
 def dump(path, data):
@@ -43,13 +51,15 @@ def shortcuts():
 
 
 content = [{"id": "tr_header", "type": "header", "data": {"text": '<span class="h4"><b>Trade</b></span>', "col": 12}}]
+dash_blocks, nc_rows, ch_rows = dash.build(os.path.join(PKG, "trade"), MODULE, STAMP, "tr", CARDS, CHARTS)
+content.extend(dash_blocks)
 for i, (label, *_rest) in enumerate(ITEMS):
 	content.append({"id": f"tr_sc_{i}", "type": "shortcut", "data": {"shortcut_name": label, "col": 3}})
 
 dump(os.path.join(PKG, "trade", "workspace", "trade", "trade.json"), {
-	"charts": [], "content": json.dumps(content), "creation": STAMP, "custom_blocks": [], "docstatus": 0, "doctype": "Workspace",
+	"charts": ch_rows, "content": json.dumps(content), "creation": STAMP, "custom_blocks": [], "docstatus": 0, "doctype": "Workspace",
 	"for_user": "", "hide_custom": 1, "icon": "ship", "idx": 1, "is_hidden": 0, "label": TITLE, "title": TITLE, "type": "Workspace", "standard": 1, "links": [],
-	"modified": STAMP, "modified_by": "Administrator", "module": MODULE, "name": TITLE, "number_cards": [],
+	"modified": STAMP, "modified_by": "Administrator", "module": MODULE, "name": TITLE, "number_cards": nc_rows,
 	"owner": "Administrator", "parent_page": "", "public": 1, "quick_lists": [], "roles": [], "sequence_id": 31.0,
 	"shortcuts": shortcuts(),
 })

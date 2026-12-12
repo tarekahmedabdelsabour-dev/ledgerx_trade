@@ -214,3 +214,5 @@ AR.update({
 })
 
 AR.update({"Create": "إنشاء"})
+
+AR.update({'Trade Open Shipments': 'الشحنات المفتوحة', 'Trade Shipments In Transit': 'شحنات في الطريق', 'Trade Shipments Missing Documents': 'شحنات بمستندات ناقصة', 'Trade Open Letters of Credit': 'اعتمادات مستندية سارية', 'Trade Shipments by Status': 'الشحنات حسب الحالة', 'Trade Shipments by Direction': 'الشحنات حسب النوع (استيراد / تصدير)', 'Trade Shipments per Month': 'الشحنات شهرياً'})

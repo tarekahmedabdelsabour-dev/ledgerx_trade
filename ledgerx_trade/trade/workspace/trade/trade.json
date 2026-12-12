@@ -1,7 +1,20 @@
 {
- "charts": [],
- "content": "[{\"id\": \"tr_header\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Trade</b></span>\", \"col\": 12}}, {\"id\": \"tr_sc_0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Trade Shipment\", \"col\": 3}}, {\"id\": \"tr_sc_1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Trade Letter of Credit\", \"col\": 3}}, {\"id\": \"tr_sc_2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Shipment Profitability\", \"col\": 3}}, {\"id\": \"tr_sc_3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Missing Documents\", \"col\": 3}}, {\"id\": \"tr_sc_4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Trade HS Code\", \"col\": 3}}, {\"id\": \"tr_sc_5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Trade Document Type\", \"col\": 3}}, {\"id\": \"tr_sc_6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Trade Document Template\", \"col\": 3}}, {\"id\": \"tr_sc_7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Trade Cost Type\", \"col\": 3}}, {\"id\": \"tr_sc_8\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Trade Demurrage Tariff\", \"col\": 3}}, {\"id\": \"tr_sc_9\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Trade Settings\", \"col\": 3}}]",
- "creation": "2026-12-12 05:00:00.000000",
+ "charts": [
+  {
+   "chart_name": "Trade Shipments by Status",
+   "label": "Trade Shipments by Status"
+  },
+  {
+   "chart_name": "Trade Shipments by Direction",
+   "label": "Trade Shipments by Direction"
+  },
+  {
+   "chart_name": "Trade Shipments per Month",
+   "label": "Trade Shipments per Month"
+  }
+ ],
+ "content": "[{\"id\": \"tr_header\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Trade</b></span>\", \"col\": 12}}, {\"id\": \"tr_nc_0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Trade Open Shipments\", \"col\": 3}}, {\"id\": \"tr_nc_1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Trade Shipments In Transit\", \"col\": 3}}, {\"id\": \"tr_nc_2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Trade Shipments Missing Documents\", \"col\": 3}}, {\"id\": \"tr_nc_3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Trade Open Letters of Credit\", \"col\": 3}}, {\"id\": \"tr_ch_0\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Trade Shipments by Status\", \"col\": 6}}, {\"id\": \"tr_ch_1\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Trade Shipments by Direction\", \"col\": 6}}, {\"id\": \"tr_ch_2\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Trade Shipments per Month\", \"col\": 12}}, {\"id\": \"tr_sc_0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Trade Shipment\", \"col\": 3}}, {\"id\": \"tr_sc_1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Trade Letter of Credit\", \"col\": 3}}, {\"id\": \"tr_sc_2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Shipment Profitability\", \"col\": 3}}, {\"id\": \"tr_sc_3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Missing Documents\", \"col\": 3}}, {\"id\": \"tr_sc_4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Trade HS Code\", \"col\": 3}}, {\"id\": \"tr_sc_5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Trade Document Type\", \"col\": 3}}, {\"id\": \"tr_sc_6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Trade Document Template\", \"col\": 3}}, {\"id\": \"tr_sc_7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Trade Cost Type\", \"col\": 3}}, {\"id\": \"tr_sc_8\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Trade Demurrage Tariff\", \"col\": 3}}, {\"id\": \"tr_sc_9\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Trade Settings\", \"col\": 3}}]",
+ "creation": "2026-12-12 07:00:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
  "doctype": "Workspace",
@@ -15,11 +28,28 @@
  "type": "Workspace",
  "standard": 1,
  "links": [],
- "modified": "2026-12-12 05:00:00.000000",
+ "modified": "2026-12-12 07:00:00.000000",
  "modified_by": "Administrator",
  "module": "Trade",
  "name": "Trade",
- "number_cards": [],
+ "number_cards": [
+  {
+   "number_card_name": "Trade Open Shipments",
+   "label": "Trade Open Shipments"
+  },
+  {
+   "number_card_name": "Trade Shipments In Transit",
+   "label": "Trade Shipments In Transit"
+  },
+  {
+   "number_card_name": "Trade Shipments Missing Documents",
+   "label": "Trade Shipments Missing Documents"
+  },
+  {
+   "number_card_name": "Trade Open Letters of Credit",
+   "label": "Trade Open Letters of Credit"
+  }
+ ],
  "owner": "Administrator",
  "parent_page": "",
  "public": 1,

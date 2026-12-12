@@ -97,7 +97,7 @@ def test_back_link_never_overwrites_another_shipments_mark():
 
 
 def test_version_bumped():
-	assert 'version__ = "0.2.1"' in _src("__init__.py")
+	assert 'version__ = "0.2.2"' in _src("__init__.py")
 
 
 def test_unbooking_needs_a_role_and_refuses_a_submitted_voucher():
@@ -115,3 +115,25 @@ def test_every_workspace_has_the_fields_frappe_16_needs_to_show_its_home_page():
 		d = json.load(open(path, encoding="utf-8"))
 		assert d.get("title") == d.get("label") == d.get("name"), path
 		assert d.get("type") == "Workspace" and d.get("standard") == 1, path
+
+
+def test_every_dashboard_block_has_its_card_or_chart_file_and_arabic_name():
+	ar = _arabic()
+	for path in glob.glob(os.path.join(PKG, "**", "workspace", "*", "*.json"), recursive=True):
+		ws = json.load(open(path, encoding="utf-8"))
+		module_dir = os.path.dirname(os.path.dirname(os.path.dirname(path)))
+		blocks = json.loads(ws["content"])
+		kinds = {"number_card": ("number_card", "number_card_name", "Number Card"), "chart": ("dashboard_chart", "chart_name", "Dashboard Chart")}
+		for b in blocks:
+			if b["type"] not in kinds:
+				continue
+			folder, key, doctype = kinds[b["type"]]
+			name = b["data"][key]
+			slug = "".join(c.lower() if c.isalnum() else "_" for c in name).strip("_")
+			doc = json.load(open(os.path.join(module_dir, folder, slug, slug + ".json"), encoding="utf-8"))
+			assert doc["doctype"] == doctype and doc["name"] == name and doc["is_standard"] == 1 and doc["is_public"] == 1, name
+			assert name in ar, name
+			if doctype == "Dashboard Chart" and doc["chart_type"] == "Group By":
+				assert doc["number_of_groups"] > 0, name
+		assert {r["number_card_name"] for r in ws["number_cards"]} == {b["data"]["number_card_name"] for b in blocks if b["type"] == "number_card"}
+		assert {r["chart_name"] for r in ws["charts"]} == {b["data"]["chart_name"] for b in blocks if b["type"] == "chart"}

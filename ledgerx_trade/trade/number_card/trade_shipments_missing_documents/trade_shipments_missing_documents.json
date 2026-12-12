@@ -1,0 +1,21 @@
+{
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "docstatus": 0,
+ "creation": "2026-12-12 07:00:00.000000",
+ "modified": "2026-12-12 07:00:00.000000",
+ "doctype": "Number Card",
+ "document_type": "Trade Shipment",
+ "dynamic_filters_json": "[]",
+ "filters_json": "[[\"Trade Shipment\", \"missing_documents\", \">\", 0], [\"Trade Shipment\", \"status\", \"not in\", [\"Delivered\", \"Closed\", \"Cancelled\"]]]",
+ "function": "Count",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "label": "Trade Shipments Missing Documents",
+ "module": "Trade",
+ "name": "Trade Shipments Missing Documents",
+ "show_percentage_stats": 1,
+ "stats_time_interval": "Weekly",
+ "type": "Document Type"
+}

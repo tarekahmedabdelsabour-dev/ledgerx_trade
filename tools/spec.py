@@ -365,3 +365,5 @@ DOCTYPES.append(dict(
 		F("notes", "Small Text", "Notes"),
 	],
 ))
+
+EXTRA_STRINGS += ['Trade Open Letters of Credit', 'Trade Open Shipments', 'Trade Shipments In Transit', 'Trade Shipments Missing Documents', 'Trade Shipments by Direction', 'Trade Shipments by Status', 'Trade Shipments per Month']
