@@ -97,7 +97,7 @@ def test_back_link_never_overwrites_another_shipments_mark():
 
 
 def test_version_bumped():
-	assert 'version__ = "0.2.0"' in _src("__init__.py")
+	assert 'version__ = "0.2.1"' in _src("__init__.py")
 
 
 def test_unbooking_needs_a_role_and_refuses_a_submitted_voucher():
@@ -108,3 +108,10 @@ def test_unbooking_needs_a_role_and_refuses_a_submitted_voucher():
 def test_booking_refuses_to_guess_a_wrong_company_or_currency():
 	body = ast.unparse(_fn("book_landed_cost"))
 	assert "account_currency" in body and "company" in body
+
+
+def test_every_workspace_has_the_fields_frappe_16_needs_to_show_its_home_page():
+	for path in glob.glob(os.path.join(PKG, "**", "workspace", "*", "*.json"), recursive=True):
+		d = json.load(open(path, encoding="utf-8"))
+		assert d.get("title") == d.get("label") == d.get("name"), path
+		assert d.get("type") == "Workspace" and d.get("standard") == 1, path

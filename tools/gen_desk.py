@@ -5,7 +5,7 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PKG = os.path.join(ROOT, "ledgerx_trade")
-STAMP = "2026-12-07 06:00:00.000000"
+STAMP = "2026-12-12 05:00:00.000000"
 APP, MODULE, TITLE = "ledgerx_trade", "Trade", "Trade"
 
 # (label, link_to, link_type, icon, report_ref_doctype)
@@ -48,7 +48,7 @@ for i, (label, *_rest) in enumerate(ITEMS):
 
 dump(os.path.join(PKG, "trade", "workspace", "trade", "trade.json"), {
 	"charts": [], "content": json.dumps(content), "creation": STAMP, "custom_blocks": [], "docstatus": 0, "doctype": "Workspace",
-	"for_user": "", "hide_custom": 1, "icon": "ship", "idx": 1, "is_hidden": 0, "label": TITLE, "links": [],
+	"for_user": "", "hide_custom": 1, "icon": "ship", "idx": 1, "is_hidden": 0, "label": TITLE, "title": TITLE, "type": "Workspace", "standard": 1, "links": [],
 	"modified": STAMP, "modified_by": "Administrator", "module": MODULE, "name": TITLE, "number_cards": [],
 	"owner": "Administrator", "parent_page": "", "public": 1, "quick_lists": [], "roles": [], "sequence_id": 31.0,
 	"shortcuts": shortcuts(),
