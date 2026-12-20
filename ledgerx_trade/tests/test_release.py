@@ -97,7 +97,7 @@ def test_back_link_never_overwrites_another_shipments_mark():
 
 
 def test_version_bumped():
-	assert 'version__ = "0.2.2"' in _src("__init__.py")
+	assert 'version__ = "0.3.0"' in _src("__init__.py")
 
 
 def test_unbooking_needs_a_role_and_refuses_a_submitted_voucher():
@@ -137,3 +137,13 @@ def test_every_dashboard_block_has_its_card_or_chart_file_and_arabic_name():
 				assert doc["number_of_groups"] > 0, name
 		assert {r["number_card_name"] for r in ws["number_cards"]} == {b["data"]["number_card_name"] for b in blocks if b["type"] == "number_card"}
 		assert {r["chart_name"] for r in ws["charts"]} == {b["data"]["chart_name"] for b in blocks if b["type"] == "chart"}
+
+
+def test_scan_handler_is_registered_read_only_and_translated():
+	assert 'ledgerx_scan_handlers = ["ledgerx_trade.scan.handle"]' in _src("hooks.py")
+	src = _src("scan.py")
+	for bad in ("insert(", "save(", "set_value", "db.sql", "ignore_permissions", "submit("):
+		assert bad not in src, bad
+	rows = {r[0] for r in csv.reader(open(os.path.join(PKG, "translations", "ar.csv"), encoding="utf-8")) if r}
+	for s in re.findall(r'_\("([^"]+)"\)', src):
+		assert s in rows, s

@@ -24,3 +24,4 @@ after_migrate = "ledgerx_trade.install.after_migrate"
 
 scheduler_events = {"daily": ["ledgerx_trade.tasks.daily"]}
 app_include_icons = ["/assets/ledgerx_trade/icons/module-icons.svg"]
+ledgerx_scan_handlers = ["ledgerx_trade.scan.handle"]
